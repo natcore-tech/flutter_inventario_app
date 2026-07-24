@@ -93,6 +93,10 @@ class ImageUploadService {
       final v = body['avatar'];
       return v is List ? v.first.toString() : v.toString();
     }
+    if (body.containsKey('foto')) {
+      final v = body['foto'];
+      return v is List ? v.first.toString() : v.toString();
+    }
     return 'Error desconocido al subir la imagen.';
   }
 
@@ -135,5 +139,18 @@ class ImageUploadService {
     final uri  = Uri.parse('${AppConfig.baseUrl}/users/profile/');
     final body = await _upload(uri: uri, fieldName: 'avatar', file: file);
     return body['avatar_url'] as String?;
+  }
+
+  /// Sube la foto de un número de serie ya creado.
+  ///
+  /// Endpoint: PATCH /api/numeros-serie/{id}/
+  /// Campo:    `foto`
+  Future<String?> uploadNumeroSerieFoto({
+    required int numeroSerieId,
+    required XFile file,
+  }) async {
+    final uri  = Uri.parse('${AppConfig.baseUrl}/numeros-serie/$numeroSerieId/');
+    final body = await _upload(uri: uri, fieldName: 'foto', file: file);
+    return body['foto_url'] as String?;
   }
 }

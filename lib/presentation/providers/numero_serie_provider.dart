@@ -1,9 +1,11 @@
 // lib/presentation/providers/numero_serie_provider.dart
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:flutter_inventario_app/domain/model/numero_serie.dart';
 import 'package:flutter_inventario_app/domain/repository/numero_serie_repository.dart';
 import 'package:flutter_inventario_app/data/repository/numero_serie_repository_impl.dart';
+import 'package:flutter_inventario_app/data/remote/api/image_upload_service.dart';
 import '../../data/remote/api/dio_client.dart';
 import '../../core/error/api_exception.dart';
 
@@ -34,8 +36,13 @@ class NumerosSerieState {
 
 class NumerosSerieNotifier extends StateNotifier<NumerosSerieState> {
   final NumeroSerieRepository _datasource;
+  final ImageUploadService _imageUploadService;
 
-  NumerosSerieNotifier(this._datasource) : super(const NumerosSerieState());
+  NumerosSerieNotifier(
+    this._datasource, {
+    ImageUploadService? imageUploadService,
+  })  : _imageUploadService = imageUploadService ?? ImageUploadService(),
+        super(const NumerosSerieState());
 
   Future<void> cargarNumerosSerie({int? productoId}) async {
     state = state.copyWith(isLoading: true, clearError: true);
@@ -45,14 +52,26 @@ class NumerosSerieNotifier extends StateNotifier<NumerosSerieState> {
     } on ApiException catch (e) {
       state = state.copyWith(isLoading: false, error: e.message);
     } catch (e) {
-      state = state.copyWith(isLoading: false, error: 'Error inesperado al cargar los nÃºmeros de serie.');
+      state = state.copyWith(isLoading: false, error: 'Error inesperado al cargar los números de serie.');
     }
   }
 
-  Future<bool> agregarNumeroSerie(NumeroSerie nuevoSerie) async {
+  Future<bool> agregarNumeroSerie(NumeroSerie nuevoSerie, {XFile? foto}) async {
     state = state.copyWith(isLoading: true, clearError: true);
     try {
-      final serieCreada = await _datasource.createNumeroSerie(nuevoSerie);
+      var serieCreada = await _datasource.createNumeroSerie(nuevoSerie);
+
+      if (foto != null && serieCreada.id != null) {
+        try {
+          await _imageUploadService.uploadNumeroSerieFoto(
+            numeroSerieId: serieCreada.id!,
+            file: foto,
+          );
+          serieCreada = await _datasource.getNumeroSerieById(serieCreada.id!);
+        } catch (_) {
+          // El serial ya quedó registrado; si solo falla la foto, no abortamos.
+        }
+      }
       
       state = state.copyWith(
         isLoading: false,
@@ -63,7 +82,7 @@ class NumerosSerieNotifier extends StateNotifier<NumerosSerieState> {
       state = state.copyWith(isLoading: false, error: e.message);
       return false;
     } catch (e) {
-      state = state.copyWith(isLoading: false, error: 'Error al registrar el nÃºmero de serie.');
+      state = state.copyWith(isLoading: false, error: 'Error al registrar el número de serie.');
       return false;
     }
   }
@@ -106,9 +125,6 @@ class NumerosSerieNotifier extends StateNotifier<NumerosSerieState> {
     }
   }
 }
-
-
-
 
 final numerosSerieProvider = StateNotifierProvider<NumerosSerieNotifier, NumerosSerieState>((ref) {
   return NumerosSerieNotifier(ref.watch(numeroSerieRepositoryProvider));

@@ -4,6 +4,7 @@ class NumeroSerie {
   final String codigoSerial;
   final String estado;
   final DateTime? fechaIngreso;
+  final String? fotoUrl;
 
   NumeroSerie({
     this.id,
@@ -11,6 +12,7 @@ class NumeroSerie {
     required this.codigoSerial,
     this.estado = 'DISPONIBLE',
     this.fechaIngreso,
+    this.fotoUrl,
   });
 
   factory NumeroSerie.fromJson(Map<String, dynamic> json) {
@@ -19,9 +21,10 @@ class NumeroSerie {
       productoId: json['producto'],
       codigoSerial: json['codigo_serial'] ?? '',
       estado: json['estado'] ?? 'DISPONIBLE',
-      fechaIngreso: json['fecha_ingreso'] != null 
-          ? DateTime.parse(json['fecha_ingreso']) 
+      fechaIngreso: json['fecha_ingreso'] != null
+          ? DateTime.parse(json['fecha_ingreso'])
           : null,
+      fotoUrl: json['foto_url'],
     );
   }
 

@@ -1,7 +1,9 @@
 // lib/presentation/widgets/numero_serie_form.dart
 
+import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker/image_picker.dart';
 import '../../theme/app_colors.dart';
 import '../../domain/model/orden_compra.dart';
 import '../../domain/model/numero_serie.dart';
@@ -12,6 +14,7 @@ class _SerialRequerido {
   final int productoId;
   final String productoNombre;
   final TextEditingController controller;
+  XFile? foto;
 
   _SerialRequerido({
     required this.productoId,
@@ -50,6 +53,7 @@ class _NumeroSerieRegistroSheetState extends ConsumerState<NumeroSerieRegistroSh
   final List<_SerialRequerido> _serialesRequeridos = [];
   bool _isSaving = false;
   String? _localError;
+  final ImagePicker _picker = ImagePicker();
 
   @override
   void initState() {
@@ -78,6 +82,17 @@ class _NumeroSerieRegistroSheetState extends ConsumerState<NumeroSerieRegistroSh
     super.dispose();
   }
 
+  Future<void> _tomarFoto(_SerialRequerido req) async {
+    final foto = await _picker.pickImage(
+      source: ImageSource.camera,
+      imageQuality: 85,
+      maxWidth: 1280,
+    );
+    if (foto != null) {
+      setState(() => req.foto = foto);
+    }
+  }
+
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
 
@@ -93,7 +108,10 @@ class _NumeroSerieRegistroSheetState extends ConsumerState<NumeroSerieRegistroSh
           codigoSerial: req.controller.text.trim(),
         );
 
-        final success = await ref.read(numerosSerieProvider.notifier).agregarNumeroSerie(nuevoSerie);
+        final success = await ref.read(numerosSerieProvider.notifier).agregarNumeroSerie(
+          nuevoSerie,
+          foto: req.foto,
+        );
         if (!success) {
           throw Exception('Error al registrar el serial: ${req.controller.text}');
         }
@@ -196,16 +214,46 @@ class _NumeroSerieRegistroSheetState extends ConsumerState<NumeroSerieRegistroSh
                     final req = _serialesRequeridos[index];
                     return Padding(
                       padding: const EdgeInsets.only(bottom: 16),
-                      child: TextFormField(
-                        controller: req.controller,
-                        enabled: !_isSaving,
-                        textInputAction: TextInputAction.next,
-                        decoration: InputDecoration(
-                          labelText: 'Serial ${index + 1} - ${req.productoNombre}',
-                          prefixIcon: const Icon(Icons.qr_code_scanner, color: AppColors.textSecondary, size: 20),
-                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
-                        ),
-                        validator: (v) => v == null || v.trim().isEmpty ? 'El serial es obligatorio' : null,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          TextFormField(
+                            controller: req.controller,
+                            enabled: !_isSaving,
+                            textInputAction: TextInputAction.next,
+                            decoration: InputDecoration(
+                              labelText: 'Serial ${index + 1} - ${req.productoNombre}',
+                              prefixIcon: const Icon(Icons.qr_code_scanner, color: AppColors.textSecondary, size: 20),
+                              border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+                            ),
+                            validator: (v) => v == null || v.trim().isEmpty ? 'El serial es obligatorio' : null,
+                          ),
+                          const SizedBox(height: 8),
+                          Row(
+                            children: [
+                              if (req.foto != null) ...[
+                                FutureBuilder<Uint8List>(
+                                  future: req.foto!.readAsBytes(),
+                                  builder: (context, snapshot) {
+                                    if (!snapshot.hasData) {
+                                      return const SizedBox(width: 48, height: 48);
+                                    }
+                                    return ClipRRect(
+                                      borderRadius: BorderRadius.circular(8),
+                                      child: Image.memory(snapshot.data!, width: 48, height: 48, fit: BoxFit.cover),
+                                    );
+                                  },
+                                ),
+                                const SizedBox(width: 12),
+                              ],
+                              OutlinedButton.icon(
+                                onPressed: _isSaving ? null : () => _tomarFoto(req),
+                                icon: Icon(req.foto == null ? Icons.camera_alt_outlined : Icons.refresh, size: 18),
+                                label: Text(req.foto == null ? 'Tomar foto' : 'Retomar'),
+                              ),
+                            ],
+                          ),
+                        ],
                       ),
                     );
                   }),
