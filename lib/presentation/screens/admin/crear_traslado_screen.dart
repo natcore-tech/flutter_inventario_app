@@ -1,10 +1,10 @@
-// lib/presentation/screens/admin/crear_traslado_screen.dart
+﻿// lib/presentation/screens/admin/crear_traslado_screen.dart
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../theme/app_colors.dart';
-import '../../../domain/model/traslado_bodega.dart';
+import 'package:flutter_inventario_app/domain/model/traslado_bodega.dart';
 import '../../providers/traslado_bodega_provider.dart';
 
 class CrearTrasladoScreen extends ConsumerStatefulWidget {
@@ -19,7 +19,7 @@ class _CrearTrasladoScreenState extends ConsumerState<CrearTrasladoScreen> {
   final _origenCtrl = TextEditingController();
   final _destinoCtrl = TextEditingController();
   
-  // Lista dinámica de detalles en memoria
+  // Lista dinÃ¡mica de detalles en memoria
   List<TrasladoBodegaDetalle> _detalles = [];
   
   bool _isSaving = false;
@@ -50,7 +50,7 @@ class _CrearTrasladoScreenState extends ConsumerState<CrearTrasladoScreen> {
     }
 
     // Validar que no haya IDs en cero o cantidades nulas en los detalles visuales
-    // Como los TextField actualizan el objeto directamente, ya deberíamos tener los datos.
+    // Como los TextField actualizan el objeto directamente, ya deberÃ­amos tener los datos.
 
     setState(() => _isSaving = true);
 
@@ -86,7 +86,7 @@ class _CrearTrasladoScreenState extends ConsumerState<CrearTrasladoScreen> {
         key: _formKey,
         child: Column(
           children: [
-            // ── Cabecera ──
+            // â”€â”€ Cabecera â”€â”€
             Container(
               padding: const EdgeInsets.all(16),
               color: AppColors.surface,
@@ -116,7 +116,7 @@ class _CrearTrasladoScreenState extends ConsumerState<CrearTrasladoScreen> {
             ),
             const SizedBox(height: 16),
             
-            // ── Título Detalles ──
+            // â”€â”€ TÃ­tulo Detalles â”€â”€
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Row(
@@ -132,7 +132,7 @@ class _CrearTrasladoScreenState extends ConsumerState<CrearTrasladoScreen> {
               ),
             ),
 
-            // ── Lista Dinámica ──
+            // â”€â”€ Lista DinÃ¡mica â”€â”€
             Expanded(
               child: _detalles.isEmpty
                 ? const Center(child: Text('Toca "Agregar Fila" para incluir productos.', style: TextStyle(color: AppColors.textSecondary)))
@@ -182,7 +182,7 @@ class _CrearTrasladoScreenState extends ConsumerState<CrearTrasladoScreen> {
                   ),
             ),
 
-            // ── Botón Guardar ──
+            // â”€â”€ BotÃ³n Guardar â”€â”€
             Container(
               padding: const EdgeInsets.all(16),
               color: AppColors.surface,

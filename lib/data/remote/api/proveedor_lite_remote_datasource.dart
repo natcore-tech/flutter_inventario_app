@@ -1,7 +1,7 @@
 // lib/data/remote/api/proveedor_lite_remote_datasource.dart
 import 'package:dio/dio.dart';
 import 'package:flutter_inventario_app/data/remote/api/dio_client.dart';
-import 'package:flutter_inventario_app/presentation/domain/model/proveedor_lite.dart';
+import 'package:flutter_inventario_app/domain/model/proveedor_lite.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class ProveedorLiteRemoteDatasource {
@@ -31,3 +31,4 @@ final proveedorLiteDatasourceProvider =
   final dio = ref.watch(dioProvider);
   return ProveedorLiteRemoteDatasource(dio);
 });
+

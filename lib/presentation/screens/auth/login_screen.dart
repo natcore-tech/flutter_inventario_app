@@ -1,11 +1,11 @@
-// lib/presentation/screens/auth/login_screen.dart
+﻿// lib/presentation/screens/auth/login_screen.dart
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../theme/app_colors.dart';
 import '../../../core/utils/validators.dart';
-import '../../../domain/model/auth_state.dart';
+import 'package:flutter_inventario_app/domain/model/auth_state.dart';
 import '../../providers/auth_provider.dart';
 import '../../widgets/auth_button.dart';
 import '../../widgets/auth_text_field.dart';
@@ -81,7 +81,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 ),
               ),
               const SizedBox(height: 8),
-              Text('Inicia sesión en tu cuenta', style: tt.bodyMedium),
+              Text('Inicia sesiÃ³n en tu cuenta', style: tt.bodyMedium),
               const SizedBox(height: 48),
 
               // Card del formulario
@@ -129,10 +129,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       ),
                       const SizedBox(height: 16),
 
-                      // Campo contraseña
+                      // Campo contraseÃ±a
                       AuthTextField(
-                        label: 'Contraseña',
-                        hint: '••••••••',
+                        label: 'ContraseÃ±a',
+                        hint: 'â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢',
                         controller: _passCtrl,
                         isPassword: true,
                         enabled: !isLoading,
@@ -148,9 +148,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       ),
                       const SizedBox(height: 24),
 
-                      // Botón
+                      // BotÃ³n
                       AuthButton(
-                        label: 'Iniciar sesión',
+                        label: 'Iniciar sesiÃ³n',
                         onPressed: _submit,
                         isLoading: isLoading,
                       ),
@@ -158,7 +158,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       const SizedBox(height: 8),
                       TextButton(
                         onPressed: () => context.push('/forgot-password'),
-                        child: const Text('¿Olvidaste tu contraseña?'),
+                        child: const Text('Â¿Olvidaste tu contraseÃ±a?'),
                       ),
                     ],
                   ),
@@ -171,10 +171,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text('¿No tienes cuenta? ', style: tt.bodyMedium),
+                  Text('Â¿No tienes cuenta? ', style: tt.bodyMedium),
                   TextButton(
                     onPressed: () => context.push('/register'),
-                    child: const Text('Regístrate'),
+                    child: const Text('RegÃ­strate'),
                   ),
                 ],
               ),
@@ -185,3 +185,4 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     );
   }
 }
+

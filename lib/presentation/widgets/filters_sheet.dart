@@ -1,7 +1,7 @@
 // lib/presentation/widgets/filters_sheet.dart
 
 import 'package:flutter/material.dart';
-import '../../domain/model/category.dart';
+import 'package:flutter_inventario_app/domain/model/categoria.dart';
 import '../../theme/app_colors.dart';
 
 const _orderOptions = [
@@ -16,7 +16,7 @@ const _orderOptions = [
 Future<ProductFilters?> showFiltersSheet({
   required BuildContext context,
   required ProductFilters activeFilters,
-  required List<Category> categories,
+  required List<Categoria> categories,
 }) {
   return showModalBottomSheet<ProductFilters>(
     context: context,
@@ -34,7 +34,7 @@ Future<ProductFilters?> showFiltersSheet({
 
 class _FiltersSheet extends StatefulWidget {
   final ProductFilters activeFilters;
-  final List<Category> categories;
+  final List<Categoria> categories;
 
   const _FiltersSheet({required this.activeFilters, required this.categories});
 
@@ -135,7 +135,7 @@ class _FiltersSheetState extends State<_FiltersSheet> {
                       onTap: () => setState(() => _categoryId = null),
                     ),
                     ...widget.categories.map((cat) => _FilterChip(
-                      label: cat.name,
+                      label: cat.nombre,
                       active: _categoryId == cat.id,
                       onTap: () => setState(() => _categoryId = cat.id),
                     )),

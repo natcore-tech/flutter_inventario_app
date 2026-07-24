@@ -13,7 +13,6 @@ Future<void> showCategoriaForm(BuildContext context, WidgetRef ref, {Categoria? 
     backgroundColor: AppColors.surface,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
     builder: (_) => ProviderScope(
-      parent: ProviderScope.containerOf(context),
       child: FractionallySizedBox(
         heightFactor: 0.85,
         child: CategoriaFormSheet(categoriaAEditar: categoriaAEditar),
@@ -160,7 +159,7 @@ class _CategoriaFormSheetState extends ConsumerState<CategoriaFormSheet> {
                     title: const Text('Categoría Activa', style: TextStyle(color: AppColors.textPrimary)),
                     subtitle: const Text('Si se inactiva, no aparecerá en ventas', style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
                     value: _activa,
-                    activeColor: AppColors.accent,
+                    activeThumbColor: AppColors.accent,
                     contentPadding: EdgeInsets.zero,
                     onChanged: (val) => setState(() => _activa = val),
                   ),

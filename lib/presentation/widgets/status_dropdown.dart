@@ -1,12 +1,12 @@
-// lib/presentation/widgets/status_dropdown.dart
+﻿// lib/presentation/widgets/status_dropdown.dart
 
 import 'package:flutter/material.dart';
 import '../../../core/utils/formatters.dart';
-import '../../domain/model/order.dart';
+import '../../domain/model/pedido.dart';
 
 class StatusDropdown extends StatelessWidget {
-  final OrderStatus                current;
-  final void Function(OrderStatus) onChange;
+  final PedidoStatus                current;
+  final void Function(PedidoStatus) onChange;
 
   const StatusDropdown({
     super.key,
@@ -25,7 +25,7 @@ class StatusDropdown extends StatelessWidget {
         borderRadius: BorderRadius.circular(999),
         border:       Border.all(color: color.withValues(alpha: 0.4)),
       ),
-      child: DropdownButton<OrderStatus>(
+      child: DropdownButton<PedidoStatus>(
         value:        current,
         isDense:      true,
         underline:    const SizedBox.shrink(),
@@ -37,7 +37,7 @@ class StatusDropdown extends StatelessWidget {
           fontSize:   12,
           fontWeight: FontWeight.bold,
         ),
-        selectedItemBuilder: (_) => OrderStatus.values.map((s) {
+        selectedItemBuilder: (_) => PedidoStatus.values.map((s) {
           final c = orderStatusColor(s);
           return Row(
             mainAxisSize: MainAxisSize.min,
@@ -51,7 +51,7 @@ class StatusDropdown extends StatelessWidget {
             ],
           );
         }).toList(),
-        items: OrderStatus.values.map((s) {
+        items: PedidoStatus.values.map((s) {
           final c     = orderStatusColor(s);
           final isCur = s == current;
           return DropdownMenuItem(

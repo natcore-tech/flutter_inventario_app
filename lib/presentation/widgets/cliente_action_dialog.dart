@@ -1,7 +1,7 @@
 // lib/presentation/widgets/cliente_action_dialog.dart
 import 'package:flutter/material.dart';
 import '../../theme/app_colors.dart';
-import '../domain/model/cliente.dart';
+import '../../domain/model/cliente.dart';
 
 Future<bool?> showConfirmActionDialog(BuildContext context, Cliente cliente, String action) {
   return showDialog<bool>(

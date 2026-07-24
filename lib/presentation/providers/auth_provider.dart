@@ -3,19 +3,20 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/error/api_exception.dart';
 import '../../data/local/secure_storage.dart';
-import '../../data/remote/api/auth_remote_datasource.dart';
-import '../../domain/model/auth_models.dart';
-import '../../domain/model/auth_state.dart';
+import 'package:flutter_inventario_app/domain/repository/auth_repository.dart';
+import 'package:flutter_inventario_app/data/repository/auth_repository_impl.dart';
+import 'package:flutter_inventario_app/domain/model/auth_models.dart';
+import 'package:flutter_inventario_app/domain/model/auth_state.dart';
 
 class AuthNotifier extends StateNotifier<AuthState> {
-  final AuthRemoteDatasource _datasource;
+  final AuthRepository _datasource;
   final SecureStorage        _storage;
 
   AuthNotifier(this._datasource, this._storage) : super(const AuthState.checking()) {
     _restoreSession();
   }
 
-  // Restaurar sesión al iniciar la app
+  // Restaurar sesiÃ³n al iniciar la app
   Future<void> _restoreSession() async {
     try {
       final isLoggedIn = await _storage.isLoggedIn();
@@ -88,7 +89,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
 
 final authProvider = StateNotifierProvider<AuthNotifier, AuthState>((ref) {
   return AuthNotifier(
-    ref.watch(authDatasourceProvider),
+    ref.watch(authRepositoryProvider),
     ref.watch(secureStorageProvider),
   );
 });

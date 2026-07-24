@@ -1,7 +1,8 @@
 // lib/presentation/providers/forgot_password_provider.dart
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../data/remote/api/auth_remote_datasource.dart';
+import 'package:flutter_inventario_app/domain/repository/auth_repository.dart';
+import 'package:flutter_inventario_app/data/repository/auth_repository_impl.dart';
 
 sealed class ForgotPasswordState {
   const ForgotPasswordState();
@@ -17,7 +18,7 @@ class ForgotPasswordError extends ForgotPasswordState {
 }
 
 class ForgotPasswordNotifier extends StateNotifier<ForgotPasswordState> {
-  final AuthRemoteDatasource _datasource;
+  final AuthRepository _datasource;
 
   ForgotPasswordNotifier(this._datasource) : super(const ForgotPasswordIdle());
 
@@ -41,5 +42,5 @@ class ForgotPasswordNotifier extends StateNotifier<ForgotPasswordState> {
 
 final forgotPasswordProvider = StateNotifierProvider.autoDispose<
     ForgotPasswordNotifier, ForgotPasswordState>((ref) {
-  return ForgotPasswordNotifier(ref.watch(authDatasourceProvider));
+  return ForgotPasswordNotifier(ref.watch(authRepositoryProvider));
 });

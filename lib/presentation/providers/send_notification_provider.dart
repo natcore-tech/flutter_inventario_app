@@ -1,7 +1,8 @@
 // lib/presentation/providers/send_notification_provider.dart
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../data/remote/api/user_remote_datasource.dart';
+import 'package:flutter_inventario_app/domain/repository/user_repository.dart';
+import 'package:flutter_inventario_app/data/repository/user_repository_impl.dart';
 
 sealed class SendNotificationState {
   const SendNotificationState();
@@ -27,7 +28,7 @@ class SendNotificationError extends SendNotificationState {
 }
 
 class SendNotificationNotifier extends StateNotifier<SendNotificationState> {
-  final UserRemoteDatasource _datasource;
+  final UserRepository _datasource;
 
   SendNotificationNotifier(this._datasource) : super(const SendNotificationIdle());
 
@@ -61,5 +62,5 @@ class SendNotificationNotifier extends StateNotifier<SendNotificationState> {
 
 final sendNotificationProvider = StateNotifierProvider.autoDispose<
     SendNotificationNotifier, SendNotificationState>((ref) {
-  return SendNotificationNotifier(ref.watch(userDatasourceProvider));
+  return SendNotificationNotifier(ref.watch(userRepositoryProvider));
 });

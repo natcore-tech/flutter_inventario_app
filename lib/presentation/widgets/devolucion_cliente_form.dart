@@ -1,7 +1,7 @@
 // lib/presentation/widgets/devolucion_cliente_form.dart
 import 'package:flutter/material.dart';
-import 'package:flutter_inventario_app/presentation/domain/model/devolucion_cliente.dart';
-import 'package:flutter_inventario_app/presentation/domain/model/producto_lite.dart';
+import 'package:flutter_inventario_app/domain/model/devolucion_cliente.dart';
+import 'package:flutter_inventario_app/domain/model/producto_lite.dart';
 import 'package:flutter_inventario_app/presentation/providers/devolucion_cliente_admin_provider.dart';
 import 'package:flutter_inventario_app/presentation/providers/producto_search_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -19,7 +19,6 @@ Future<void> showDevolucionForm(BuildContext context, WidgetRef ref) {
       borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
     ),
     builder: (_) => ProviderScope(
-      parent: ProviderScope.containerOf(context),
       child: const _DevolucionFormSheet(),
     ),
   );

@@ -1,12 +1,12 @@
 // lib/data/remote/api/producto_lite_remote_datasource.dart
 //
 // Datasource de SOLO LECTURA sobre /productos/. No incluye create/update/
-// delete (eso vive en el módulo de Micky). Existe para que tu pantalla
-// de Venta pueda buscar y elegir productos sin depender de su código.
+// delete (eso vive en el mÃ³dulo de Micky). Existe para que tu pantalla
+// de Venta pueda buscar y elegir productos sin depender de su cÃ³digo.
 
 import 'package:dio/dio.dart';
 import 'package:flutter_inventario_app/data/remote/api/dio_client.dart';
-import 'package:flutter_inventario_app/presentation/domain/model/producto_lite.dart';
+import 'package:flutter_inventario_app/domain/model/producto_lite.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class ProductoLiteRemoteDatasource {
@@ -38,3 +38,4 @@ final productoLiteDatasourceProvider =
   final dio = ref.watch(dioProvider);
   return ProductoLiteRemoteDatasource(dio);
 });
+

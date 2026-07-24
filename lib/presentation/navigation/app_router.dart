@@ -21,7 +21,7 @@ import 'package:flutter_inventario_app/presentation/screens/admin/venta_form_scr
 import 'package:flutter_inventario_app/presentation/screens/admin/venta_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../domain/model/auth_state.dart';
+import 'package:flutter_inventario_app/domain/model/auth_state.dart';
 import '../providers/auth_provider.dart';
 import '../screens/auth/forgot_password_screen.dart';
 import '../screens/auth/login_screen.dart';
@@ -29,17 +29,15 @@ import '../screens/auth/profile_screen.dart';
 import '../screens/auth/register_screen.dart';
 import '../screens/auth/reset_password_confirm_screen.dart';
 import '../screens/admin/send_notification_screen.dart';
-import '../screens/catalog/catalog_screen.dart';
+import '../screens/catalog/catalogo_screen.dart';
 import '../screens/catalog/home_screen.dart';
-import '../screens/catalog/product_detail_screen.dart';
+import '../screens/catalog/producto_detail_screen.dart';
 import '../screens/cart/cart_screen.dart';
-import '../screens/orders/order_detail_screen.dart';
-import '../screens/orders/orders_screen.dart';
+import '../screens/pedidos/pedido_detail_screen.dart';
+import '../screens/pedidos/pedidos_screen.dart';
 import '../screens/admin/dashboard_screen.dart';
-import '../screens/admin/categories_admin_screen.dart';
-import '../screens/admin/order_admin_detail_screen.dart';
-import '../screens/admin/orders_admin_screen.dart';
-import '../screens/admin/products_admin_screen.dart';
+import '../screens/admin/pedido_admin_detail_screen.dart';
+import '../screens/admin/pedidos_admin_screen.dart';
 import '../screens/admin/users_admin_screen.dart';
 import '../screens/admin/marcas_admin_screen.dart';
 import '../widgets/admin_shell.dart';
@@ -72,49 +70,49 @@ final routerProvider = Provider<GoRouter>((ref) {
       return null;
     },
     routes: [
-      // ── Auth ──────────────────────────────────────────────
+      // ── Auth ───────────────────────────────────────────────────
       GoRoute(path: '/login',    builder: (_, __) => const LoginScreen()),
       GoRoute(path: '/register', builder: (_, __) => const RegisterScreen()),
       GoRoute(path: '/forgot-password',        builder: (_, __) => const ForgotPasswordScreen()),
       GoRoute(path: '/reset-password-confirm', builder: (_, __) => const ResetPasswordConfirmScreen()),
       
 
-      // ── Zona pública con BottomNavBar ──────────────────────
+      // ── Zona pública con BottomNavBar ──────────────────────────
       ShellRoute(
         builder: (_, __, child) => PublicShell(child: child),
         routes: [
-          GoRoute(path: '/',       builder: (_, __) => const CatalogScreen()),
+          GoRoute(path: '/',       builder: (_, __) => const CatalogoScreen()),
           GoRoute(
             path: '/catalog',
-            builder: (_, __) => const CatalogScreen(),
+            builder: (_, __) => const CatalogoScreen(),
             routes: [
               GoRoute(
                 path: ':id',
-                builder: (_, s) => ProductDetailScreen(
-                  productId: int.parse(s.pathParameters['id']!),
+                builder: (_, s) => ProductoDetailScreen(
+                  productoId: int.parse(s.pathParameters['id']!),
                 ),
               ),
             ],
           ),
           GoRoute(path: '/cart',    builder: (_, __) => const CartScreen()),
-          GoRoute(path: '/orders',  builder: (_, __) => const OrdersScreen()),
+          GoRoute(path: '/orders',  builder: (_, __) => const PedidosScreen()),
           GoRoute(
             path:    '/orders/:id',
-            builder: (_, s) => OrderDetailScreen(
-              orderId: int.parse(s.pathParameters['id']!),
+            builder: (_, s) => PedidoDetailScreen(
+              pedidoId: int.parse(s.pathParameters['id']!),
             ),
           ),
           GoRoute(path: '/profile', builder: (_, __) => const ProfileScreen()),
         ],
       ),
 
-      // ── Admin ─────────────────────────────────────────────
+      // ── Admin ──────────────────────────────────────────────────
       GoRoute(
         path:    '/admin',
         builder: (_, s) => AdminShell(
-          title:        'Productos',
+          title:        'Dashboard',
           currentRoute: s.matchedLocation,
-          child:        const ProductosAdminScreen(),
+          child:        const DashboardScreen(),
         ),
       ),
       GoRoute(
@@ -122,7 +120,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, s) => AdminShell(
           title:        'Categorías',
           currentRoute: s.matchedLocation,
-          child:        const CategoriesAdminScreen(),
+          child:        const CategoriasAdminScreen(),
         ),
       ),
       GoRoute(
@@ -130,7 +128,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, s) => AdminShell(
           title:        'Productos',
           currentRoute: s.matchedLocation,
-          child:        const ProductsAdminScreen(),
+          child:        const ProductosAdminScreen(),
         ),
       ),
       GoRoute(
@@ -138,7 +136,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, s) => AdminShell(
           title:        'Pedidos',
           currentRoute: s.matchedLocation,
-          child:        const OrdersAdminScreen(),
+          child:        const PedidosAdminScreen(),
         ),
       ),
       GoRoute(
@@ -146,8 +144,8 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, s) => AdminShell(
           title:        'Detalle pedido #${s.pathParameters['id']}',
           currentRoute: '/admin/orders',
-          child:        OrderAdminDetailScreen(
-            orderId: int.parse(s.pathParameters['id']!),
+          child:        PedidoAdminDetailScreen(
+            pedidoId: int.parse(s.pathParameters['id']!),
           ),
         ),
       ),
@@ -247,7 +245,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           title:        'Detalle Orden #${s.pathParameters['id']}',
           currentRoute: '/admin/ordenes-compra',
           child:        OrdenCompraDetailScreen(
-            orderId: int.parse(s.pathParameters['id']!),
+            pedidoId: int.parse(s.pathParameters['id']!),
           ),
         ),
       ),
@@ -293,6 +291,41 @@ final routerProvider = Provider<GoRouter>((ref) {
         // SIN el AdminShell porque es una pantalla completa que se apila encima
         builder: (_, __) => const CrearTrasladoScreen(),
       ),
+
+      // NUEVAS RUTAS DEL MODULO DE BODEGAS
+      GoRoute(
+        path: '/admin/bodegas',
+        builder: (_, s) => AdminShell(
+          title: 'Bodegas',
+          currentRoute: s.matchedLocation,
+          child: const BodegasAdminScreen(),
+        ),
+      ),
+      GoRoute(
+        path: '/admin/ubicaciones',
+        builder: (_, s) => AdminShell(
+          title: 'Ubicaciones',
+          currentRoute: s.matchedLocation,
+          child: const UbicacionesAdminScreen(),
+        ),
+      ),
+      GoRoute(
+        path: '/admin/stock',
+        builder: (_, s) => AdminShell(
+          title: 'Stock en Bodegas',
+          currentRoute: s.matchedLocation,
+          child: const StockBodegasAdminScreen(),
+        ),
+      ),
+      GoRoute(
+        path: '/admin/alertas',
+        builder: (_, s) => AdminShell(
+          title: 'Alertas Stock',
+          currentRoute: s.matchedLocation,
+          child: const AlertasStockAdminScreen(),
+        ),
+      ),
+      // FIN NUEVAS RUTAS
 
       GoRoute(
         path: '/admin/marcas',

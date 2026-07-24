@@ -1,9 +1,9 @@
-// lib/presentation/screens/admin/users_admin_screen.dart
+﻿// lib/presentation/screens/admin/users_admin_screen.dart
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../theme/app_colors.dart';
-import '../../../domain/model/user.dart';
+import 'package:flutter_inventario_app/domain/model/user.dart';
 import '../../providers/users_admin_provider.dart';
 import '../../widgets/user_form.dart';
 
@@ -18,7 +18,7 @@ class UsersAdminScreen extends ConsumerWidget {
 
     return Column(
       children: [
-        // ── Header ──────────────────────────────────────────
+        // â”€â”€ Header â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         Container(
           color:   AppColors.surface,
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
@@ -56,7 +56,7 @@ class UsersAdminScreen extends ConsumerWidget {
               ),
               const SizedBox(height: 12),
 
-              // Búsqueda
+              // BÃºsqueda
               TextField(
                 onChanged:  ref.read(usersAdminProvider.notifier).setSearch,
                 decoration: const InputDecoration(
@@ -89,7 +89,7 @@ class UsersAdminScreen extends ConsumerWidget {
           ),
         ),
 
-        // ── Lista ─────────────────────────────────────────────
+        // â”€â”€ Lista â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         Expanded(
           child: Builder(builder: (_) {
             if (state.isLoading) {
@@ -117,7 +117,7 @@ class UsersAdminScreen extends ConsumerWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text('👤', style: TextStyle(fontSize: 48)),
+                    Text('ðŸ‘¤', style: TextStyle(fontSize: 48)),
                     SizedBox(height: 12),
                     Text('Sin usuarios',
                         style: TextStyle(
@@ -154,10 +154,10 @@ class UsersAdminScreen extends ConsumerWidget {
       builder: (_) => AlertDialog(
         backgroundColor: AppColors.surface,
         shape:           RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title:           const Text('¿Eliminar usuario?',
+        title:           const Text('Â¿Eliminar usuario?',
             style: TextStyle(color: AppColors.textPrimary)),
         content:         Text(
-          '"${user.username}" se eliminará permanentemente.',
+          '"${user.username}" se eliminarÃ¡ permanentemente.',
           style: const TextStyle(color: AppColors.textSecondary),
         ),
         actions: [
@@ -179,7 +179,7 @@ class UsersAdminScreen extends ConsumerWidget {
   }
 }
 
-// ── UserCard ──────────────────────────────────────────────────
+// â”€â”€ UserCard â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 class _UserCard extends StatelessWidget {
   final User         user;

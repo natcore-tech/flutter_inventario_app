@@ -11,7 +11,7 @@ Future<void> showBodegaForm(BuildContext context, WidgetRef ref, {Bodega? initia
     isScrollControlled: true,
     backgroundColor: AppColors.surface,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
-    builder: (_) => ProviderScope(parent: ProviderScope.containerOf(context), child: BodegaFormSheet(initial: initial)),
+    builder: (_) => ProviderScope( child: BodegaFormSheet(initial: initial)),
   );
 }
 
@@ -58,7 +58,7 @@ class _BodegaFormSheetState extends ConsumerState<BodegaFormSheet> {
             TextFormField(controller: _nombreCtrl, style: const TextStyle(color: AppColors.textPrimary), decoration: const InputDecoration(labelText: 'Nombre Bodega *'), validator: (v) => validateRequired(v, 'Nombre')),
             const SizedBox(height: 12),
             TextFormField(controller: _dirCtrl, style: const TextStyle(color: AppColors.textPrimary), decoration: const InputDecoration(labelText: 'Dirección')),
-            SwitchListTile(title: const Text('Activa', style: TextStyle(color: AppColors.textPrimary)), activeColor: AppColors.accent, value: _activa, onChanged: (v) => setState(() => _activa = v)),
+            SwitchListTile(title: const Text('Activa', style: TextStyle(color: AppColors.textPrimary)), activeThumbColor: AppColors.accent, value: _activa, onChanged: (v) => setState(() => _activa = v)),
             ElevatedButton(onPressed: _submit, child: Text(widget.initial != null ? 'Actualizar' : 'Crear')),
             const SizedBox(height: 20),
           ],

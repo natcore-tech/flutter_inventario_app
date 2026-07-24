@@ -4,7 +4,7 @@ import '../../theme/app_colors.dart';
 import '../../core/utils/validators.dart';
 import '../../domain/model/stock_bodega.dart';
 import '../../domain/model/bodega.dart';
-import '../../domain/model/product.dart';
+import '../../domain/model/producto.dart';
 import '../providers/stock_bodegas_admin_provider.dart';
 
 Future<void> showStockBodegaForm(
@@ -12,7 +12,7 @@ Future<void> showStockBodegaForm(
   WidgetRef ref, {
   StockBodega? initial,
   required List<Bodega> bodegas,
-  required List<Product> productos,
+  required List<Producto> productos,
 }) {
   return showModalBottomSheet(
     context: context,
@@ -20,7 +20,6 @@ Future<void> showStockBodegaForm(
     backgroundColor: AppColors.surface,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
     builder: (_) => ProviderScope(
-      parent: ProviderScope.containerOf(context),
       child: StockBodegaFormSheet(initial: initial, bodegas: bodegas, productos: productos),
     ),
   );
@@ -29,7 +28,7 @@ Future<void> showStockBodegaForm(
 class StockBodegaFormSheet extends ConsumerStatefulWidget {
   final StockBodega? initial;
   final List<Bodega> bodegas;
-  final List<Product> productos;
+  final List<Producto> productos;
 
   const StockBodegaFormSheet({
     super.key, 
@@ -87,7 +86,7 @@ class _StockBodegaFormSheetState extends ConsumerState<StockBodegaFormSheet> {
             Container(width: 40, height: 4, margin: const EdgeInsets.only(bottom: 20), decoration: BoxDecoration(color: AppColors.border, borderRadius: BorderRadius.circular(2))),
             
             DropdownButtonFormField<String>(
-              value: _bodegaId,
+             initialValue: _bodegaId,
               dropdownColor: AppColors.surface2,
               decoration: const InputDecoration(labelText: 'Bodega *'),
               style: const TextStyle(color: AppColors.textPrimary),
@@ -101,13 +100,13 @@ class _StockBodegaFormSheetState extends ConsumerState<StockBodegaFormSheet> {
             const SizedBox(height: 12),
 
             DropdownButtonFormField<String>(
-              value: _productoId,
+             initialValue: _productoId,
               dropdownColor: AppColors.surface2,
               decoration: const InputDecoration(labelText: 'Producto *'),
               style: const TextStyle(color: AppColors.textPrimary),
               items: widget.productos.map((p) => DropdownMenuItem<String>(
                 value: p.id.toString(), 
-                child: Text(p.name)
+                child: Text(p.nombre)
               )).toList(),
               onChanged: widget.initial == null ? (v) => setState(() => _productoId = v) : null,
               validator: (v) => v == null ? 'Seleccione un producto' : null,

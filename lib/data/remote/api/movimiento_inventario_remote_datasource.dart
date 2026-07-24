@@ -1,7 +1,9 @@
+import 'package:flutter_inventario_app/data/remote/api/dio_client.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 // lib/data/remote/api/movimiento_inventario_remote_datasource.dart
 
 import 'package:dio/dio.dart';
-import '../../../domain/model/movimiento_inventario.dart';
+import 'package:flutter_inventario_app/domain/model/movimiento_inventario.dart';
 import '../../../core/error/api_exception.dart';
 
 class MovimientoInventarioRemoteDataSource {
@@ -12,7 +14,14 @@ class MovimientoInventarioRemoteDataSource {
   Future<List<MovimientoInventario>> getMovimientos() async {
     try {
       final response = await _dio.get('/movimientos/');
-      final data = response.data as List;
+      
+      List<dynamic> data;
+      if (response.data is Map<String, dynamic> && response.data.containsKey('results')) {
+        data = response.data['results'];
+      } else {
+        data = response.data as List; // Fallback
+      }
+
       return data.map((json) => MovimientoInventario.fromJson(json)).toList();
     } on DioException catch (e) {
       throw ApiException.fromDioError(e);
@@ -51,3 +60,10 @@ class MovimientoInventarioRemoteDataSource {
     }
   }
 }
+
+
+
+
+final movimientoInventarioDatasourceProvider = Provider<MovimientoInventarioRemoteDataSource>((ref) {
+  return MovimientoInventarioRemoteDataSource(ref.watch(dioProvider));
+});

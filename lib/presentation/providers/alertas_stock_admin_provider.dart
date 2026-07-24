@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../domain/model/alerta_stock_minimo.dart';
+import 'package:flutter_inventario_app/domain/model/alerta_stock_minimo.dart';
+import 'package:flutter_inventario_app/data/repository/alerta_stock_repository_impl.dart';
 import '../../data/repository/alerta_stock_repository_impl.dart';
 
 class AlertasStockAdminNotifier extends AsyncNotifier<List<AlertaStockMinimo>> {

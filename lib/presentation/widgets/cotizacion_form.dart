@@ -1,7 +1,8 @@
+import 'package:flutter_inventario_app/domain/model/proveedor.dart';
 // lib/presentation/widgets/cotizacion_form.dart
 import 'package:flutter/material.dart';
-import 'package:flutter_inventario_app/presentation/domain/model/cotizacion.dart';
-import 'package:flutter_inventario_app/presentation/domain/model/producto_lite.dart';
+import 'package:flutter_inventario_app/domain/model/cotizacion.dart';
+import 'package:flutter_inventario_app/domain/model/producto_lite.dart';
 import 'package:flutter_inventario_app/presentation/providers/cotizacion_admin_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../theme/app_colors.dart';
@@ -31,7 +32,6 @@ Future<void> showCotizacionForm(BuildContext context, WidgetRef ref) {
       borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
     ),
     builder: (_) => ProviderScope(
-      parent: ProviderScope.containerOf(context),
       child: const _CotizacionFormSheet(),
     ),
   );
@@ -158,12 +158,14 @@ class _CotizacionFormSheetState extends ConsumerState<_CotizacionFormSheet> {
                         dropdownColor: AppColors.surface2,
                         style: const TextStyle(color: AppColors.textPrimary),
                         items: proveedores.map((p) => DropdownMenuItem(
-                          value: p.id,
-                          child: Text('${p.nombre} (${p.ruc})'),
+                          value: p?.id,
+                          child: Text('${p?.nombre ?? ""} (${p?.ruc ?? ""})'),
                         )).toList(),
                         onChanged: isSaving ? null : (v) {
-                          final p = proveedores.firstWhere((p) => p.id == v);
-                          setState(() { _proveedorId = v; _proveedorNombre = p.nombre; });
+                          final p = proveedores.firstWhere((p) => p?.id == v, orElse: () => null as Proveedor);
+                          if (p != null) {
+                            setState(() { _proveedorId = v; _proveedorNombre = p.nombre; });
+                          }
                         },
                       ),
                     );

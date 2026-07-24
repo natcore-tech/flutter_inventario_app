@@ -1,7 +1,7 @@
 // lib/data/remote/api/metodo_pago_remote_datasource.dart
 import 'package:dio/dio.dart';
 import 'package:flutter_inventario_app/data/remote/api/dio_client.dart';
-import 'package:flutter_inventario_app/presentation/domain/model/metodo_pago.dart';
+import 'package:flutter_inventario_app/domain/model/metodo_pago.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class MetodoPagoRemoteDatasource {
@@ -19,7 +19,7 @@ class MetodoPagoRemoteDatasource {
           : raw as List<dynamic>;
       return data.map((json) => MetodoPago.fromJson(json)).toList();
     }
-    throw Exception('Error al cargar métodos de pago: ${response.statusCode}');
+    throw Exception('Error al cargar mÃ©todos de pago: ${response.statusCode}');
   }
 
   Future<MetodoPago> createMetodoPago(Map<String, dynamic> payload) async {
@@ -35,12 +35,13 @@ class MetodoPagoRemoteDatasource {
   Future<void> deleteMetodoPago(int id) async {
     final response = await _dio.delete('$_basePath$id/');
     if (response.statusCode != 204 && response.statusCode != 200) {
-      throw Exception('Error al eliminar el método de pago');
+      throw Exception('Error al eliminar el mÃ©todo de pago');
     }
   }
 }
 
+
+
 final metodoPagoDatasourceProvider = Provider<MetodoPagoRemoteDatasource>((ref) {
-  final dio = ref.watch(dioProvider);
-  return MetodoPagoRemoteDatasource(dio);
+  return MetodoPagoRemoteDatasource(ref.watch(dioProvider));
 });

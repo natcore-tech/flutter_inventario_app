@@ -1,9 +1,9 @@
-// lib/presentation/screens/admin/cotizacion_admin_screen.dart
+﻿// lib/presentation/screens/admin/cotizacion_admin_screen.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_inventario_app/presentation/providers/cotizacion_admin_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../theme/app_colors.dart';
-import '../../domain/model/cotizacion.dart';
+import 'package:flutter_inventario_app/domain/model/cotizacion.dart';
 
 import '../../widgets/cotizacion_form.dart';
 
@@ -46,7 +46,7 @@ class CotizacionAdminScreen extends ConsumerWidget {
               TextField(
                 onChanged: ref.read(cotizacionAdminProvider.notifier).setSearch,
                 decoration: const InputDecoration(
-                  hintText: 'Buscar por código...',
+                  hintText: 'Buscar por cÃ³digo...',
                   prefixIcon: Icon(Icons.search_rounded, color: AppColors.textSecondary),
                 ),
                 style: const TextStyle(color: AppColors.textPrimary),
@@ -80,7 +80,7 @@ class CotizacionAdminScreen extends ConsumerWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Text('📋', style: TextStyle(fontSize: 48)),
+                    const Text('ðŸ“‹', style: TextStyle(fontSize: 48)),
                     const SizedBox(height: 12),
                     Text(
                       state.search.isEmpty ? 'Sin cotizaciones' : 'Sin resultados',
@@ -111,8 +111,8 @@ class CotizacionAdminScreen extends ConsumerWidget {
       builder: (_) => AlertDialog(
         backgroundColor: AppColors.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: const Text('¿Eliminar cotización?', style: TextStyle(color: AppColors.textPrimary)),
-        content: Text('"${c.codigoCotizacion}" se eliminará permanentemente.',
+        title: const Text('Â¿Eliminar cotizaciÃ³n?', style: TextStyle(color: AppColors.textPrimary)),
+        content: Text('"${c.codigoCotizacion}" se eliminarÃ¡ permanentemente.',
             style: const TextStyle(color: AppColors.textSecondary)),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancelar')),
@@ -157,7 +157,7 @@ class _CotizacionCard extends StatelessWidget {
                   Text(cotizacion.codigoCotizacion,
                       style: const TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.bold)),
                   const SizedBox(height: 2),
-                  Text('Proveedor #${cotizacion.proveedorId} · ${cotizacion.detalles.length} producto(s)',
+                  Text('Proveedor #${cotizacion.proveedorId} Â· ${cotizacion.detalles.length} producto(s)',
                       style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
                   Container(
                     margin: const EdgeInsets.only(top: 4),
@@ -201,7 +201,7 @@ class _CotizacionCard extends StatelessWidget {
             Text(cotizacion.codigoCotizacion,
                 style: const TextStyle(color: AppColors.textPrimary, fontSize: 20, fontWeight: FontWeight.bold)),
             const SizedBox(height: 4),
-            Text('Válida hasta: ${cotizacion.fechaValidez.day}/${cotizacion.fechaValidez.month}/${cotizacion.fechaValidez.year}',
+            Text('VÃ¡lida hasta: ${cotizacion.fechaValidez.day}/${cotizacion.fechaValidez.month}/${cotizacion.fechaValidez.year}',
                 style: const TextStyle(color: AppColors.textSecondary)),
             const SizedBox(height: 16),
             const Text('Productos cotizados', style: TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.bold)),

@@ -1,5 +1,7 @@
+import 'package:flutter_inventario_app/data/remote/api/dio_client.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:dio/dio.dart';
-import '../../../domain/model/proveedor.dart';
+import 'package:flutter_inventario_app/domain/model/proveedor.dart';
 import '../../../core/error/api_exception.dart';
 
 class ProveedorRemoteDataSource {
@@ -61,3 +63,10 @@ class ProveedorRemoteDataSource {
     }
   }
 }
+
+
+
+
+final proveedorDatasourceProvider = Provider<ProveedorRemoteDataSource>((ref) {
+  return ProveedorRemoteDataSource(ref.watch(dioProvider));
+});

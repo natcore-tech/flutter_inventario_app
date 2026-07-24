@@ -1,7 +1,9 @@
+import 'package:flutter_inventario_app/data/remote/api/dio_client.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 // lib/data/remote/api/unidad_medida_remote_datasource.dart
 
 import 'package:dio/dio.dart';
-import '../../../domain/model/unidad_medida.dart';
+import 'package:flutter_inventario_app/domain/model/unidad_medida.dart';
 import '../../../core/error/api_exception.dart';
 
 class UnidadMedidaRemoteDataSource {
@@ -13,7 +15,7 @@ class UnidadMedidaRemoteDataSource {
     try {
       final response = await _dio.get('/unidades-medida/');
       
-      // Manejamos posible paginación global o listado directo
+      // Manejamos posible paginaciÃ³n global o listado directo
       List<dynamic> data;
       if (response.data is Map<String, dynamic> && response.data.containsKey('results')) {
         data = response.data['results'];
@@ -59,3 +61,10 @@ class UnidadMedidaRemoteDataSource {
     }
   }
 }
+
+
+
+
+final unidadMedidaDatasourceProvider = Provider<UnidadMedidaRemoteDataSource>((ref) {
+  return UnidadMedidaRemoteDataSource(ref.watch(dioProvider));
+});

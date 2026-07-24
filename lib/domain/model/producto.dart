@@ -13,6 +13,7 @@ class Producto {
   final bool esActivo;
   final int categoriaId;
   final Categoria? categoria; // Objeto anidado que viene del GET
+  final String? imageUrl;
 
   Producto({
     this.id,
@@ -25,6 +26,7 @@ class Producto {
     this.esActivo = true,
     required this.categoriaId,
     this.categoria,
+    this.imageUrl,
   });
 
   factory Producto.fromJson(Map<String, dynamic> json) {
@@ -44,6 +46,7 @@ class Producto {
       esActivo: json['es_activo'] ?? true,
       categoriaId: json['categoria_id'] ?? catObj?.id ?? 0,
       categoria: catObj,
+      imageUrl: json['image_url'],
     );
   }
 

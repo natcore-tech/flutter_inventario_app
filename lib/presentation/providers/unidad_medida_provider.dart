@@ -1,8 +1,9 @@
 // lib/presentation/providers/unidad_medida_provider.dart
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../domain/model/unidad_medida.dart';
-import '../../data/remote/api/unidad_medida_remote_datasource.dart';
+import 'package:flutter_inventario_app/domain/model/unidad_medida.dart';
+import 'package:flutter_inventario_app/domain/repository/unidad_medida_repository.dart';
+import 'package:flutter_inventario_app/data/repository/unidad_medida_repository_impl.dart';
 import '../../data/remote/api/dio_client.dart';
 import '../../core/error/api_exception.dart';
 
@@ -32,7 +33,7 @@ class UnidadesMedidaState {
 }
 
 class UnidadesMedidaNotifier extends StateNotifier<UnidadesMedidaState> {
-  final UnidadMedidaRemoteDataSource _datasource;
+  final UnidadMedidaRepository _datasource;
 
   UnidadesMedidaNotifier(this._datasource) : super(const UnidadesMedidaState());
 
@@ -96,10 +97,8 @@ class UnidadesMedidaNotifier extends StateNotifier<UnidadesMedidaState> {
   }
 }
 
-final unidadMedidaDatasourceProvider = Provider<UnidadMedidaRemoteDataSource>((ref) {
-  return UnidadMedidaRemoteDataSource(ref.watch(dioProvider));
-});
+
 
 final unidadesMedidaProvider = StateNotifierProvider<UnidadesMedidaNotifier, UnidadesMedidaState>((ref) {
-  return UnidadesMedidaNotifier(ref.watch(unidadMedidaDatasourceProvider));
+  return UnidadesMedidaNotifier(ref.watch(unidadMedidaRepositoryProvider));
 });

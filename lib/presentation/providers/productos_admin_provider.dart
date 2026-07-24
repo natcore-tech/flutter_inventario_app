@@ -1,7 +1,8 @@
 // lib/presentation/providers/admin/productos_admin_provider.dart
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../data/remote/api/producto_lite_remote_datasource.dart';
-import '../domain/model/producto_lite.dart';
+import 'package:flutter_inventario_app/domain/repository/producto_lite_repository.dart';
+import 'package:flutter_inventario_app/data/repository/producto_lite_repository_impl.dart';
+import 'package:flutter_inventario_app/domain/model/producto_lite.dart';
 
 class ProductosAdminState {
   final List<ProductoLite> productos;
@@ -26,7 +27,7 @@ class ProductosAdminState {
 }
 
 class ProductosAdminNotifier extends StateNotifier<ProductosAdminState> {
-  final ProductoLiteRemoteDatasource _datasource;
+  final ProductoLiteRepository _datasource;
 
   ProductosAdminNotifier(this._datasource) : super(const ProductosAdminState()) {
     load();
@@ -46,5 +47,5 @@ class ProductosAdminNotifier extends StateNotifier<ProductosAdminState> {
 
 final productosAdminProvider =
     StateNotifierProvider<ProductosAdminNotifier, ProductosAdminState>((ref) {
-  return ProductosAdminNotifier(ref.watch(productoLiteDatasourceProvider));
+  return ProductosAdminNotifier(ref.watch(productoLiteRepositoryProvider));
 });

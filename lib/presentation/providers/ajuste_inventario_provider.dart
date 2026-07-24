@@ -1,8 +1,9 @@
 // lib/presentation/providers/ajuste_inventario_provider.dart
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../domain/model/ajuste_inventario.dart';
-import '../../data/remote/api/ajuste_inventario_remote_datasource.dart';
+import 'package:flutter_inventario_app/domain/model/ajuste_inventario.dart';
+import 'package:flutter_inventario_app/domain/repository/ajuste_inventario_repository.dart';
+import 'package:flutter_inventario_app/data/repository/ajuste_inventario_repository_impl.dart';
 import '../../data/remote/api/dio_client.dart';
 import '../../core/error/api_exception.dart';
 
@@ -32,7 +33,7 @@ class AjustesInventarioState {
 }
 
 class AjustesInventarioNotifier extends StateNotifier<AjustesInventarioState> {
-  final AjusteInventarioRemoteDataSource _datasource;
+  final AjusteInventarioRepository _datasource;
 
   AjustesInventarioNotifier(this._datasource) : super(const AjustesInventarioState());
 
@@ -73,10 +74,8 @@ class AjustesInventarioNotifier extends StateNotifier<AjustesInventarioState> {
   }
 }
 
-final ajusteDatasourceProvider = Provider<AjusteInventarioRemoteDataSource>((ref) {
-  return AjusteInventarioRemoteDataSource(ref.watch(dioProvider));
-});
+
 
 final ajustesInventarioProvider = StateNotifierProvider<AjustesInventarioNotifier, AjustesInventarioState>((ref) {
-  return AjustesInventarioNotifier(ref.watch(ajusteDatasourceProvider));
+  return AjustesInventarioNotifier(ref.watch(ajusteInventarioRepositoryProvider));
 });

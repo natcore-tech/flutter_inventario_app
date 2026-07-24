@@ -1,11 +1,11 @@
-// lib/presentation/screens/auth/register_screen.dart
+﻿// lib/presentation/screens/auth/register_screen.dart
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../theme/app_colors.dart';
 import '../../../core/utils/validators.dart';
-import '../../../domain/model/auth_state.dart';
+import 'package:flutter_inventario_app/domain/model/auth_state.dart';
 import '../../providers/auth_provider.dart';
 import '../../widgets/auth_button.dart';
 import '../../widgets/auth_text_field.dart';
@@ -117,7 +117,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                       // Usuario
                       AuthTextField(
                         label: 'Usuario',
-                        hint: 'mínimo 3 caracteres',
+                        hint: 'mÃ­nimo 3 caracteres',
                         controller: _userCtrl,
                         enabled: !isLoading,
                         validator: _submitted ? validateUsername : null,
@@ -139,10 +139,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                       ),
                       const SizedBox(height: 14),
 
-                      // Contraseña
+                      // ContraseÃ±a
                       AuthTextField(
-                        label: 'Contraseña',
-                        hint: 'mínimo 8 caracteres',
+                        label: 'ContraseÃ±a',
+                        hint: 'mÃ­nimo 8 caracteres',
                         controller: _passCtrl,
                         isPassword: true,
                         enabled: !isLoading,
@@ -152,10 +152,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                       ),
                       const SizedBox(height: 14),
 
-                      // Confirmar contraseña
+                      // Confirmar contraseÃ±a
                       AuthTextField(
-                        label: 'Confirmar contraseña',
-                        hint: 'repite la contraseña',
+                        label: 'Confirmar contraseÃ±a',
+                        hint: 'repite la contraseÃ±a',
                         controller: _pass2Ctrl,
                         isPassword: true,
                         enabled: !isLoading,
@@ -163,7 +163,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                         validator: _submitted
                             ? (v) {
                                 if (v != _passCtrl.text)
-                                  return 'Las contraseñas no coinciden';
+                                  return 'Las contraseÃ±as no coinciden';
                                 return null;
                               }
                             : null,
@@ -185,10 +185,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text('¿Ya tienes cuenta? ', style: tt.bodyMedium),
+                  Text('Â¿Ya tienes cuenta? ', style: tt.bodyMedium),
                   TextButton(
                     onPressed: () => context.go('/login'),
-                    child: const Text('Inicia sesión'),
+                    child: const Text('Inicia sesiÃ³n'),
                   ),
                 ],
               ),
@@ -199,3 +199,4 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     );
   }
 }
+

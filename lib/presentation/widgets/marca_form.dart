@@ -13,7 +13,6 @@ Future<void> showMarcaForm(BuildContext context, WidgetRef ref, {Marca? marcaAEd
     backgroundColor: AppColors.surface,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
     builder: (_) => ProviderScope(
-      parent: ProviderScope.containerOf(context),
       child: Padding(
         padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
         child: MarcaFormSheet(marcaAEditar: marcaAEditar),

@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../domain/model/ubicacion_fisica.dart';
+import 'package:flutter_inventario_app/domain/model/ubicacion_fisica.dart';
 import '../../domain/repository/ubicacion_fisica_repository.dart';
 import '../remote/api/ubicacion_fisica_remote_datasource.dart';
 
@@ -15,5 +15,7 @@ class UbicacionFisicaRepositoryImpl implements UbicacionFisicaRepository {
 }
 
 final ubicacionFisicaRepositoryProvider = Provider<UbicacionFisicaRepository>((ref) {
-  return UbicacionFisicaRepositoryImpl(ref.watch(ubicacionFisicaRemoteDataSourceProvider));
+  final datasource = ref.watch(ubicacionFisicaDatasourceProvider);
+  return UbicacionFisicaRepositoryImpl(datasource);
 });
+

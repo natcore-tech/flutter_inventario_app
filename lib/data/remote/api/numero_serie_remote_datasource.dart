@@ -1,5 +1,7 @@
+import 'package:flutter_inventario_app/data/remote/api/dio_client.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:dio/dio.dart';
-import '../../../domain/model/numero_serie.dart';
+import 'package:flutter_inventario_app/domain/model/numero_serie.dart';
 import '../../../core/error/api_exception.dart';
 
 class NumeroSerieRemoteDataSource {
@@ -46,7 +48,7 @@ class NumeroSerieRemoteDataSource {
     }
   }
 
-  // 4. Actualizar un número de serie (ej. cambiar estado de DISPONIBLE a VENDIDO)
+  // 4. Actualizar un nÃºmero de serie (ej. cambiar estado de DISPONIBLE a VENDIDO)
   Future<NumeroSerie> updateNumeroSerie(NumeroSerie numeroSerie) async {
     try {
       final response = await _dio.put(
@@ -59,7 +61,7 @@ class NumeroSerieRemoteDataSource {
     }
   }
 
-  // 5. Eliminar un número de serie (si se registró por error)
+  // 5. Eliminar un nÃºmero de serie (si se registrÃ³ por error)
   Future<void> deleteNumeroSerie(int id) async {
     try {
       await _dio.delete('/numeros-serie/$id/');
@@ -68,3 +70,10 @@ class NumeroSerieRemoteDataSource {
     }
   }
 }
+
+
+
+
+final numeroSerieDatasourceProvider = Provider<NumeroSerieRemoteDataSource>((ref) {
+  return NumeroSerieRemoteDataSource(ref.watch(dioProvider));
+});

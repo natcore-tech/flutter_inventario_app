@@ -1,7 +1,9 @@
+import 'package:flutter_inventario_app/data/remote/api/dio_client.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 // lib/data/remote/api/producto_remote_datasource.dart
 
 import 'package:dio/dio.dart';
-import '../../../domain/model/producto.dart';
+import 'package:flutter_inventario_app/domain/model/producto.dart';
 import '../../../core/error/api_exception.dart';
 
 class ProductoRemoteDataSource {
@@ -70,7 +72,7 @@ class ProductoRemoteDataSource {
     }
   }
 
-  // Método para el catálogo público
+  // MÃ©todo para el catÃ¡logo pÃºblico
   Future<List<Producto>> getProductosDisponibles() async {
     try {
       final response = await _dio.get('/productos/disponibles/');
@@ -89,3 +91,10 @@ class ProductoRemoteDataSource {
   }
   
 }
+
+
+
+
+final productoDatasourceProvider = Provider<ProductoRemoteDataSource>((ref) {
+  return ProductoRemoteDataSource(ref.watch(dioProvider));
+});

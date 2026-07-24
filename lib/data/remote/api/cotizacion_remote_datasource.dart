@@ -1,7 +1,7 @@
 // lib/data/remote/api/cotizacion_remote_datasource.dart
 import 'package:dio/dio.dart';
 import 'package:flutter_inventario_app/data/remote/api/dio_client.dart';
-import 'package:flutter_inventario_app/presentation/domain/model/cotizacion.dart';
+import 'package:flutter_inventario_app/domain/model/cotizacion.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class CotizacionRemoteDatasource {
@@ -46,7 +46,7 @@ class CotizacionRemoteDatasource {
   Future<void> deleteCotizacion(int id) async {
     final response = await _dio.delete('$_basePath$id/');
     if (response.statusCode != 204 && response.statusCode != 200) {
-      throw Exception('Error al eliminar la cotización');
+      throw Exception('Error al eliminar la cotizaciÃ³n');
     }
   }
 
@@ -57,11 +57,12 @@ class CotizacionRemoteDatasource {
       if (firstError is List && firstError.isNotEmpty) return firstError.first.toString();
       if (firstError is String) return firstError;
     }
-    return 'No se pudo completar la operación. Intenta de nuevo.';
+    return 'No se pudo completar la operaciÃ³n. Intenta de nuevo.';
   }
 }
 
+
+
 final cotizacionDatasourceProvider = Provider<CotizacionRemoteDatasource>((ref) {
-  final dio = ref.watch(dioProvider);
-  return CotizacionRemoteDatasource(dio);
+  return CotizacionRemoteDatasource(ref.watch(dioProvider));
 });

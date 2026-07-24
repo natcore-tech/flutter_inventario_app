@@ -1,8 +1,9 @@
 // lib/presentation/providers/movimiento_inventario_provider.dart
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../domain/model/movimiento_inventario.dart';
-import '../../data/remote/api/movimiento_inventario_remote_datasource.dart';
+import 'package:flutter_inventario_app/domain/model/movimiento_inventario.dart';
+import 'package:flutter_inventario_app/domain/repository/movimiento_inventario_repository.dart';
+import 'package:flutter_inventario_app/data/repository/movimiento_inventario_repository_impl.dart';
 import '../../data/remote/api/dio_client.dart';
 import '../../core/error/api_exception.dart';
 
@@ -32,7 +33,7 @@ class MovimientosInventarioState {
 }
 
 class MovimientosInventarioNotifier extends StateNotifier<MovimientosInventarioState> {
-  final MovimientoInventarioRemoteDataSource _datasource;
+  final MovimientoInventarioRepository _datasource;
 
   MovimientosInventarioNotifier(this._datasource) : super(const MovimientosInventarioState());
 
@@ -73,10 +74,8 @@ class MovimientosInventarioNotifier extends StateNotifier<MovimientosInventarioS
   }
 }
 
-final movimientoDatasourceProvider = Provider<MovimientoInventarioRemoteDataSource>((ref) {
-  return MovimientoInventarioRemoteDataSource(ref.watch(dioProvider));
-});
+
 
 final movimientosInventarioProvider = StateNotifierProvider<MovimientosInventarioNotifier, MovimientosInventarioState>((ref) {
-  return MovimientosInventarioNotifier(ref.watch(movimientoDatasourceProvider));
+  return MovimientosInventarioNotifier(ref.watch(movimientoInventarioRepositoryProvider));
 });

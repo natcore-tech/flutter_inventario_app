@@ -1,9 +1,9 @@
-// lib/presentation/screens/admin/numeros_serie_admin_screen.dart
+﻿// lib/presentation/screens/admin/numeros_serie_admin_screen.dart
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../theme/app_colors.dart';
-import '../../../domain/model/numero_serie.dart';
+import 'package:flutter_inventario_app/domain/model/numero_serie.dart';
 import '../../providers/numero_serie_provider.dart';
 
 class NumerosSerieAdminScreen extends ConsumerStatefulWidget {
@@ -17,7 +17,7 @@ class _NumerosSerieAdminScreenState extends ConsumerState<NumerosSerieAdminScree
   String _searchQuery = '';
   String _filtroEstado = 'Todos';
   
-  final List<String> _opcionesFiltro = ['Todos', 'DISPONIBLE', 'VENDIDO', 'DAÑADO', 'PERDIDO'];
+  final List<String> _opcionesFiltro = ['Todos', 'DISPONIBLE', 'VENDIDO', 'DAÃ‘ADO', 'PERDIDO'];
 
   @override
   void initState() {
@@ -57,7 +57,7 @@ class _NumerosSerieAdminScreenState extends ConsumerState<NumerosSerieAdminScree
               const SizedBox(height: 16),
               TextFormField(
                 controller: serialController,
-                decoration: const InputDecoration(labelText: 'Código Serial'),
+                decoration: const InputDecoration(labelText: 'CÃ³digo Serial'),
                 style: const TextStyle(color: AppColors.textPrimary),
                 validator: (v) => v == null || v.trim().isEmpty ? 'Requerido' : null,
               ),
@@ -93,7 +93,7 @@ class _NumerosSerieAdminScreenState extends ConsumerState<NumerosSerieAdminScree
   void _mostrarDialogoEdicion(BuildContext context, NumeroSerie serie) {
     final serialController = TextEditingController(text: serie.codigoSerial);
     String estadoSeleccionado = serie.estado;
-    final estadosPosibles = ['DISPONIBLE', 'VENDIDO', 'DAÑADO', 'PERDIDO'];
+    final estadosPosibles = ['DISPONIBLE', 'VENDIDO', 'DAÃ‘ADO', 'PERDIDO'];
 
     showDialog(
       context: context,
@@ -107,7 +107,7 @@ class _NumerosSerieAdminScreenState extends ConsumerState<NumerosSerieAdminScree
               children: [
                 TextField(
                   controller: serialController,
-                  decoration: const InputDecoration(labelText: 'Código Serial'),
+                  decoration: const InputDecoration(labelText: 'CÃ³digo Serial'),
                   style: const TextStyle(color: AppColors.textPrimary),
                 ),
                 const SizedBox(height: 16),
@@ -155,8 +155,8 @@ class _NumerosSerieAdminScreenState extends ConsumerState<NumerosSerieAdminScree
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: AppColors.surface,
-        title: const Text('¿Eliminar Serial?', style: TextStyle(color: AppColors.error)),
-        content: const Text('Esta acción no se puede deshacer. ¿Estás seguro?', style: TextStyle(color: AppColors.textPrimary)),
+        title: const Text('Â¿Eliminar Serial?', style: TextStyle(color: AppColors.error)),
+        content: const Text('Esta acciÃ³n no se puede deshacer. Â¿EstÃ¡s seguro?', style: TextStyle(color: AppColors.textPrimary)),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
@@ -203,7 +203,7 @@ class _NumerosSerieAdminScreenState extends ConsumerState<NumerosSerieAdminScree
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Inventario Físico (Series)', style: TextStyle(color: AppColors.textPrimary, fontSize: 22, fontWeight: FontWeight.bold)),
+                const Text('Inventario FÃ­sico (Series)', style: TextStyle(color: AppColors.textPrimary, fontSize: 22, fontWeight: FontWeight.bold)),
                 const SizedBox(height: 16),
                 
                 TextField(

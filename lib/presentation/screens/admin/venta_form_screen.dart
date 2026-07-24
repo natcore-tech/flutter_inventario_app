@@ -1,13 +1,13 @@
-// lib/presentation/screens/admin/venta_form_screen.dart
+﻿// lib/presentation/screens/admin/venta_form_screen.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../data/remote/api/venta_remote_datasource.dart';
 import '../../../theme/app_colors.dart';
-import '../../domain/model/cliente.dart';
-import '../../domain/model/metodo_pago.dart';
-import '../../domain/model/producto_lite.dart';
-import '../../domain/model/venta.dart';
+import 'package:flutter_inventario_app/domain/model/cliente.dart';
+import 'package:flutter_inventario_app/domain/model/metodo_pago.dart';
+import 'package:flutter_inventario_app/domain/model/producto_lite.dart';
+import 'package:flutter_inventario_app/domain/model/venta.dart';
 import '../../providers/clientes_admin_provider.dart';
 import '../../providers/productos_admin_provider.dart';
 import '../../providers/metodo_pago_admin_provider.dart';
@@ -73,7 +73,7 @@ class _VentaScreenState extends ConsumerState<VentaScreen> {
       return;
     }
     if (_metodoSeleccionado == null) {
-      _mostrarError('Selecciona un método de pago');
+      _mostrarError('Selecciona un mÃ©todo de pago');
       return;
     }
 
@@ -162,7 +162,7 @@ class _VentaScreenState extends ConsumerState<VentaScreen> {
                     final p = productosState.productos[i];
                     return ListTile(
                       title: Text(p.nombre),
-                      subtitle: Text('\$${p.precio.toStringAsFixed(2)} · Stock: ${p.stock}'),
+                      subtitle: Text('\$${p.precio.toStringAsFixed(2)} Â· Stock: ${p.stock}'),
                       trailing: IconButton(
                         icon: const Icon(Icons.add_circle, color: AppColors.accent),
                         onPressed: p.enStock ? () => _agregarProducto(p) : null,
@@ -208,7 +208,7 @@ class _VentaScreenState extends ConsumerState<VentaScreen> {
                   )),
             const Divider(height: 24),
 
-            const Text('Método de Pago',
+            const Text('MÃ©todo de Pago',
                 style: TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
             metodoPagoState.isLoading
@@ -220,7 +220,7 @@ class _VentaScreenState extends ConsumerState<VentaScreen> {
                         .map((m) => DropdownMenuItem(value: m, child: Text(m.nombre)))
                         .toList(),
                     onChanged: (m) => setState(() => _metodoSeleccionado = m),
-                    decoration: const InputDecoration(hintText: 'Selecciona un método de pago'),
+                    decoration: const InputDecoration(hintText: 'Selecciona un mÃ©todo de pago'),
                   ),
             const SizedBox(height: 24),
 

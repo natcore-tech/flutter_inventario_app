@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../domain/model/ubicacion_fisica.dart';
+import 'package:flutter_inventario_app/domain/model/ubicacion_fisica.dart';
+import 'package:flutter_inventario_app/data/repository/ubicacion_fisica_repository_impl.dart';
 import '../../data/repository/ubicacion_fisica_repository_impl.dart';
 
 class UbicacionesAdminNotifier extends AsyncNotifier<List<UbicacionFisica>> {

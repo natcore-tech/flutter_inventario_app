@@ -1,6 +1,4 @@
 // lib/presentation/providers/image_upload_provider.dart
-import 'dart:io';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -60,7 +58,7 @@ class ImageUploadNotifier extends StateNotifier<ImageUploadState> {
 
   /// Muestra el bottom sheet de selección de fuente y devuelve el archivo.
   /// Devuelve null si el usuario cancela.
-  Future<File?> _pickImage() async {
+  Future<XFile?> _pickImage() async {
     // Abrir galería por defecto (la fuente puede extenderse a cámara con
     // un dialog previo si se desea).
     final picked = await _picker.pickImage(
@@ -70,11 +68,10 @@ class ImageUploadNotifier extends StateNotifier<ImageUploadState> {
       maxHeight: 1920,
     );
 
-    if (picked == null) return null;
-    return File(picked.path);
+    return picked;
   }
 
-  Future<void> _handleUpload(Future<String?> Function(File) upload) async {
+  Future<void> _handleUpload(Future<String?> Function(XFile) upload) async {
     try {
       final file = await _pickImage();
       if (file == null) {

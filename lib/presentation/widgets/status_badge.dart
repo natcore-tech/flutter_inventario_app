@@ -2,10 +2,10 @@
 
 import 'package:flutter/material.dart';
 import '../../core/utils/formatters.dart';
-import '../../domain/model/order.dart';
+import '../../domain/model/pedido.dart';
 
 class StatusBadge extends StatelessWidget {
-  final OrderStatus status;
+  final PedidoStatus status;
   final bool        small;
 
   const StatusBadge({super.key, required this.status, this.small = false});

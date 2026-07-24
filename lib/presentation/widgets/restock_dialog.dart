@@ -1,26 +1,27 @@
 // lib/presentation/widgets/restock_dialog.dart
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../theme/app_colors.dart';
 import '../../core/utils/validators.dart';
-import '../../domain/model/product.dart';
+import 'package:flutter_inventario_app/domain/model/producto.dart';
 
-Future<int?> showRestockDialog(BuildContext context, Product product) {
+Future<void> showRestockDialog(BuildContext context, WidgetRef ref, Producto producto) {
   return showDialog<int>(
     context: context,
-    builder: (_) => _RestockDialog(product: product),
+    builder: (_) => _RestockDialog(producto: producto),
   );
 }
 
-class _RestockDialog extends StatefulWidget {
-  final Product product;
-  const _RestockDialog({required this.product});
+class _RestockDialog extends ConsumerStatefulWidget {
+  final Producto producto;
+  const _RestockDialog({required this.producto});
 
   @override
-  State<_RestockDialog> createState() => _RestockDialogState();
+  ConsumerState<_RestockDialog> createState() => _RestockDialogState();
 }
 
-class _RestockDialogState extends State<_RestockDialog> {
+class _RestockDialogState extends ConsumerState<_RestockDialog> {
   final _formKey = GlobalKey<FormState>();
   final _qtyCtrl = TextEditingController();
 
@@ -33,7 +34,7 @@ class _RestockDialogState extends State<_RestockDialog> {
   @override
   Widget build(BuildContext context) {
     final qty    = int.tryParse(_qtyCtrl.text);
-    final newQty = qty != null ? widget.product.stock + qty : null;
+    final newQty = qty != null ? widget.producto.stock + qty : null;
 
     return AlertDialog(
       backgroundColor: AppColors.surface,
@@ -41,13 +42,13 @@ class _RestockDialogState extends State<_RestockDialog> {
       title:           Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Restock: ${widget.product.name}',
+          Text('Restock: ${widget.producto.nombre}',
               style: const TextStyle(color: AppColors.textPrimary, fontSize: 16)),
           const SizedBox(height: 4),
           Text(
-            'Stock actual: ${widget.product.stock} unidades',
+            'Stock actual: ${widget.producto.stock} unidades',
             style: TextStyle(
-              color:    widget.product.stock == 0 ? AppColors.error : AppColors.textSecondary,
+              color:    widget.producto.stock == 0 ? AppColors.error : AppColors.textSecondary,
               fontSize: 13,
             ),
           ),
@@ -70,7 +71,7 @@ class _RestockDialogState extends State<_RestockDialog> {
             if (newQty != null) ...[
               const SizedBox(height: 8),
               Text(
-                'Nuevo stock: $newQty unidades',
+                'Agregar stock a:\n${widget.producto.nombre}',
                 style: const TextStyle(color: AppColors.textSecondary, fontSize: 12),
               ),
             ],

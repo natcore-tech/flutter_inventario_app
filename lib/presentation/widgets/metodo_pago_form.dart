@@ -4,7 +4,7 @@ import 'package:flutter_inventario_app/presentation/providers/metodo_pago_admin_
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../theme/app_colors.dart';
 import '../../core/utils/validators.dart';
-import '../../presentation/domain/model/metodo_pago.dart';
+import '../../domain/model/metodo_pago.dart';
 
 Future<void> showMetodoPagoForm(
   BuildContext context,
@@ -20,7 +20,6 @@ Future<void> showMetodoPagoForm(
       borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
     ),
     builder: (_) => ProviderScope(
-      parent: ProviderScope.containerOf(context),
       child: MetodoPagoFormSheet(initial: initial),
     ),
   );

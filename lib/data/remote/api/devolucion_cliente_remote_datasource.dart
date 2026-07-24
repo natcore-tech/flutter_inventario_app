@@ -1,7 +1,7 @@
 // lib/data/remote/api/devolucion_cliente_remote_datasource.dart
 import 'package:dio/dio.dart';
 import 'package:flutter_inventario_app/data/remote/api/dio_client.dart';
-import 'package:flutter_inventario_app/presentation/domain/model/devolucion_cliente.dart';
+import 'package:flutter_inventario_app/domain/model/devolucion_cliente.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class DevolucionClienteRemoteDatasource {
@@ -34,7 +34,7 @@ class DevolucionClienteRemoteDatasource {
   Future<void> deleteDevolucion(int id) async {
     final response = await _dio.delete('$_basePath$id/');
     if (response.statusCode != 204 && response.statusCode != 200) {
-      throw Exception('Error al eliminar la devolución');
+      throw Exception('Error al eliminar la devoluciÃ³n');
     }
   }
 
@@ -45,7 +45,7 @@ class DevolucionClienteRemoteDatasource {
       if (firstError is List && firstError.isNotEmpty) return firstError.first.toString();
       if (firstError is String) return firstError;
     }
-    return 'No se pudo completar la operación. Intenta de nuevo.';
+    return 'No se pudo completar la operaciÃ³n. Intenta de nuevo.';
   }
 }
 
@@ -54,3 +54,4 @@ final devolucionClienteDatasourceProvider =
   final dio = ref.watch(dioProvider);
   return DevolucionClienteRemoteDatasource(dio);
 });
+

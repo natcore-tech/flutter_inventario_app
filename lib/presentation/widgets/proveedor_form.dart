@@ -19,7 +19,6 @@ Future<void> showProveedorForm(
       borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
     ),
     builder: (_) => ProviderScope(
-      parent: ProviderScope.containerOf(context),
       child: ProveedorFormSheet(initial: initial),
     ),
   );

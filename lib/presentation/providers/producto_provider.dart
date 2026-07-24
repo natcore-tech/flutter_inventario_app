@@ -1,8 +1,9 @@
 // lib/presentation/providers/producto_provider.dart
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../domain/model/producto.dart';
-import '../../data/remote/api/producto_remote_datasource.dart';
+import 'package:flutter_inventario_app/domain/model/producto.dart';
+import 'package:flutter_inventario_app/domain/repository/producto_repository.dart';
+import 'package:flutter_inventario_app/data/repository/producto_repository_impl.dart';
 import '../../data/remote/api/dio_client.dart';
 import '../../core/error/api_exception.dart';
 
@@ -32,7 +33,7 @@ class ProductosState {
 }
 
 class ProductosNotifier extends StateNotifier<ProductosState> {
-  final ProductoRemoteDataSource _datasource;
+  final ProductoRepository _datasource;
 
   ProductosNotifier(this._datasource) : super(const ProductosState());
 
@@ -93,7 +94,7 @@ class ProductosNotifier extends StateNotifier<ProductosState> {
     state = state.copyWith(isLoading: true, clearError: true);
     try {
       await _datasource.reabastecerProducto(id, cantidad);
-      // Recargar la lista para obtener los datos actualizados con las categorías anidadas
+      // Recargar la lista para obtener los datos actualizados con las categorÃ­as anidadas
       await cargarProductos();
       return true;
     } on ApiException catch (e) {
@@ -112,10 +113,8 @@ class ProductosNotifier extends StateNotifier<ProductosState> {
   }
 }
 
-final productoDatasourceProvider = Provider<ProductoRemoteDataSource>((ref) {
-  return ProductoRemoteDataSource(ref.watch(dioProvider));
-});
+
 
 final productosProvider = StateNotifierProvider<ProductosNotifier, ProductosState>((ref) {
-  return ProductosNotifier(ref.watch(productoDatasourceProvider));
+  return ProductosNotifier(ref.watch(productoRepositoryProvider));
 });

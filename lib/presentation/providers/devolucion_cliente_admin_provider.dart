@@ -1,7 +1,8 @@
 // lib/presentation/providers/admin/devolucion_cliente_admin_provider.dart
-import 'package:flutter_inventario_app/presentation/domain/model/devolucion_cliente.dart';
+import 'package:flutter_inventario_app/domain/model/devolucion_cliente.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../data/remote/api/devolucion_cliente_remote_datasource.dart';
+import 'package:flutter_inventario_app/domain/repository/devolucion_cliente_repository.dart';
+import 'package:flutter_inventario_app/data/repository/devolucion_cliente_repository_impl.dart';
 export 'producto_search_provider.dart' show productosSearchProvider;
 
 class DevolucionAdminState {
@@ -43,7 +44,7 @@ class DevolucionFormError extends DevolucionFormState {
 }
 
 class DevolucionAdminNotifier extends StateNotifier<DevolucionAdminState> {
-  final DevolucionClienteRemoteDatasource _datasource;
+  final DevolucionClienteRepository _datasource;
 
   DevolucionAdminNotifier(this._datasource) : super(const DevolucionAdminState()) {
     load();
@@ -78,7 +79,7 @@ class DevolucionAdminNotifier extends StateNotifier<DevolucionAdminState> {
       });
       state = state.copyWith(
         devoluciones: [creada, ...state.devoluciones],
-        formState: const DevolucionFormSuccess('Devolución registrada correctamente'),
+        formState: const DevolucionFormSuccess('DevoluciÃ³n registrada correctamente'),
       );
     } catch (e) {
       state = state.copyWith(
@@ -103,5 +104,5 @@ class DevolucionAdminNotifier extends StateNotifier<DevolucionAdminState> {
 
 final devolucionAdminProvider =
     StateNotifierProvider<DevolucionAdminNotifier, DevolucionAdminState>((ref) {
-  return DevolucionAdminNotifier(ref.watch(devolucionClienteDatasourceProvider));
+  return DevolucionAdminNotifier(ref.watch(devolucionClienteRepositoryProvider));
 });

@@ -1,11 +1,11 @@
-// lib/presentation/screens/admin/ordenes_compra_admin_screen.dart
+﻿// lib/presentation/screens/admin/ordenes_compra_admin_screen.dart
 
 import 'package:flutter/material.dart';
 import 'package:flutter_inventario_app/presentation/widgets/orden_compra_form.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../theme/app_colors.dart';
-import '../../../domain/model/orden_compra.dart';
+import 'package:flutter_inventario_app/domain/model/orden_compra.dart';
 import '../../providers/ordenes_compra_provider.dart';
 
 class OrdenesCompraAdminScreen extends ConsumerStatefulWidget {
@@ -40,7 +40,7 @@ class _OrdenesCompraAdminScreenState extends ConsumerState<OrdenesCompraAdminScr
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Órdenes de Compra',
+                  const Text('Ã“rdenes de Compra',
                       style: TextStyle(
                         color: AppColors.textPrimary,
                         fontSize: 22, fontWeight: FontWeight.bold,
@@ -97,7 +97,7 @@ class _OrdenesCompraAdminScreenState extends ConsumerState<OrdenesCompraAdminScr
                   children: [
                     Icon(Icons.inventory_2_outlined, size: 48, color: AppColors.textSecondary),
                     SizedBox(height: 12),
-                    Text('Sin órdenes de compra', 
+                    Text('Sin Ã³rdenes de compra', 
                       style: TextStyle(color: AppColors.textPrimary, fontSize: 18, fontWeight: FontWeight.bold),
                     ),
                   ],

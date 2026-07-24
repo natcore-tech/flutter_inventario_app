@@ -1,7 +1,8 @@
 // lib/presentation/providers/metodo_pago_admin_provider.dart
-import 'package:flutter_inventario_app/presentation/domain/model/metodo_pago.dart';
+import 'package:flutter_inventario_app/domain/model/metodo_pago.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../data/remote/api/metodo_pago_remote_datasource.dart';
+import 'package:flutter_inventario_app/domain/repository/metodo_pago_repository.dart';
+import 'package:flutter_inventario_app/data/repository/metodo_pago_repository_impl.dart';
 
 class MetodoPagoAdminState {
   final List<MetodoPago> metodos;
@@ -50,7 +51,7 @@ class MetodoPagoFormError extends MetodoPagoFormState {
 }
 
 class MetodoPagoAdminNotifier extends StateNotifier<MetodoPagoAdminState> {
-  final MetodoPagoRemoteDatasource _datasource;
+  final MetodoPagoRepository _datasource;
 
   MetodoPagoAdminNotifier(this._datasource) : super(const MetodoPagoAdminState()) {
     load();
@@ -94,7 +95,7 @@ class MetodoPagoAdminNotifier extends StateNotifier<MetodoPagoAdminState> {
       final created = await _datasource.createMetodoPago({'nombre': nombre});
       state = state.copyWith(
         metodos: [created, ...state.metodos],
-        formState: const MetodoPagoFormSuccess('Método de pago creado'),
+        formState: const MetodoPagoFormSuccess('MÃ©todo de pago creado'),
       );
     } catch (e) {
       state = state.copyWith(
@@ -109,7 +110,7 @@ class MetodoPagoAdminNotifier extends StateNotifier<MetodoPagoAdminState> {
       final updated = await _datasource.updateMetodoPago(id, {'nombre': nombre});
       state = state.copyWith(
         metodos: state.metodos.map((m) => m.id == id ? updated : m).toList(),
-        formState: const MetodoPagoFormSuccess('Método de pago actualizado'),
+        formState: const MetodoPagoFormSuccess('MÃ©todo de pago actualizado'),
       );
     } catch (e) {
       state = state.copyWith(
@@ -134,5 +135,5 @@ class MetodoPagoAdminNotifier extends StateNotifier<MetodoPagoAdminState> {
 
 final metodoPagoAdminProvider =
     StateNotifierProvider<MetodoPagoAdminNotifier, MetodoPagoAdminState>((ref) {
-  return MetodoPagoAdminNotifier(ref.watch(metodoPagoDatasourceProvider));
+  return MetodoPagoAdminNotifier(ref.watch(metodoPagoRepositoryProvider));
 });

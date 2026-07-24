@@ -1,9 +1,9 @@
-// lib/presentation/screens/admin/devolucion_cliente_admin_screen.dart
+﻿// lib/presentation/screens/admin/devolucion_cliente_admin_screen.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_inventario_app/presentation/providers/devolucion_cliente_admin_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../theme/app_colors.dart';
-import '../../domain/model/devolucion_cliente.dart';
+import 'package:flutter_inventario_app/domain/model/devolucion_cliente.dart';
 import '../../widgets/devolucion_cliente_form.dart';
 
 class DevolucionClienteAdminScreen extends ConsumerWidget {
@@ -64,7 +64,7 @@ class DevolucionClienteAdminScreen extends ConsumerWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text('↩️', style: TextStyle(fontSize: 48)),
+                    Text('â†©ï¸', style: TextStyle(fontSize: 48)),
                     SizedBox(height: 12),
                     Text('Sin devoluciones registradas',
                         style: TextStyle(color: AppColors.textPrimary, fontSize: 18, fontWeight: FontWeight.bold)),
@@ -93,8 +93,8 @@ class DevolucionClienteAdminScreen extends ConsumerWidget {
       builder: (_) => AlertDialog(
         backgroundColor: AppColors.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: const Text('¿Eliminar devolución?', style: TextStyle(color: AppColors.textPrimary)),
-        content: const Text('Este registro se eliminará permanentemente.',
+        title: const Text('Â¿Eliminar devoluciÃ³n?', style: TextStyle(color: AppColors.textPrimary)),
+        content: const Text('Este registro se eliminarÃ¡ permanentemente.',
             style: TextStyle(color: AppColors.textSecondary)),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancelar')),
@@ -140,7 +140,7 @@ class _DevolucionCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Producto #${devolucion.productoId} · ${devolucion.cantidad} un.',
+                Text('Producto #${devolucion.productoId} Â· ${devolucion.cantidad} un.',
                     style: const TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w600)),
                 const SizedBox(height: 2),
                 Text(devolucion.motivo,

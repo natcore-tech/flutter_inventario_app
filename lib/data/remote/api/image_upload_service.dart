@@ -1,9 +1,11 @@
 // lib/data/remote/api/image_upload_service.dart
 import 'dart:convert';
-import 'dart:io';
+// Eliminar import de dart:io porque rompe en web
+// import 'dart:io';
 
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
+import 'package:image_picker/image_picker.dart'; // Para usar XFile
 
 import '../../../core/config/app_config.dart';
 
@@ -28,7 +30,7 @@ class ImageUploadService {
   // -------------------------------------------------------------------------
 
   Future<String?> _readToken() async {
-    return _storage.read(key: 'access_token');
+    return _storage.read(key: 'flutter_shop_app:access');
   }
 
   Map<String, String> _authHeaders(String token) => {
@@ -40,21 +42,22 @@ class ImageUploadService {
   Future<Map<String, dynamic>> _upload({
     required Uri uri,
     required String fieldName,
-    required File file,
+    required XFile file,
   }) async {
     final token = await _readToken();
     if (token == null) {
       throw const ImageUploadException('No autenticado. Inicia sesión primero.');
     }
 
-    final mimeType = _mimeTypeFromPath(file.path);
+    final mimeType = _mimeTypeFromPath(file.name);
 
     final request = http.MultipartRequest('PATCH', uri)
       ..headers.addAll(_authHeaders(token))
       ..files.add(
-        await http.MultipartFile.fromPath(
+        http.MultipartFile.fromBytes(
           fieldName,
-          file.path,
+          await file.readAsBytes(),
+          filename: file.name,
           contentType: mimeType,
         ),
       );
@@ -115,9 +118,9 @@ class ImageUploadService {
   /// Devuelve la URL absoluta de la imagen o null.
   Future<String?> uploadProductImage({
     required int productId,
-    required File file,
+    required XFile file,
   }) async {
-    final uri  = Uri.parse('${AppConfig.baseUrl}/products/$productId/');
+    final uri  = Uri.parse('${AppConfig.baseUrl}/productos/$productId/');
     final body = await _upload(uri: uri, fieldName: 'image', file: file);
     return body['image_url'] as String?;
   }
@@ -128,7 +131,7 @@ class ImageUploadService {
   /// Campo:    `avatar`
   ///
   /// Devuelve la URL absoluta del avatar o null.
-  Future<String?> uploadAvatar({required File file}) async {
+  Future<String?> uploadAvatar({required XFile file}) async {
     final uri  = Uri.parse('${AppConfig.baseUrl}/users/profile/');
     final body = await _upload(uri: uri, fieldName: 'avatar', file: file);
     return body['avatar_url'] as String?;

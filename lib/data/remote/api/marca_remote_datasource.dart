@@ -1,7 +1,9 @@
+import 'package:flutter_inventario_app/data/remote/api/dio_client.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 // lib/data/remote/api/marca_remote_datasource.dart
 
 import 'package:dio/dio.dart';
-import '../../../domain/model/marca.dart';
+import 'package:flutter_inventario_app/domain/model/marca.dart';
 import '../../../core/error/api_exception.dart';
 
 class MarcaRemoteDataSource {
@@ -12,7 +14,15 @@ class MarcaRemoteDataSource {
   Future<List<Marca>> getMarcas() async {
     try {
       final response = await _dio.get('/marcas/');
-      final data = response.data as List;
+      
+      // Manejar la paginación (StandardPagination)
+      List<dynamic> data;
+      if (response.data is Map<String, dynamic> && response.data.containsKey('results')) {
+        data = response.data['results'];
+      } else {
+        data = response.data as List; // Fallback por si en algún momento se quita la paginación
+      }
+
       return data.map((json) => Marca.fromJson(json)).toList();
     } on DioException catch (e) {
       throw ApiException.fromDioError(e);
@@ -51,3 +61,10 @@ class MarcaRemoteDataSource {
     }
   }
 }
+
+
+
+
+final marcaDatasourceProvider = Provider<MarcaRemoteDataSource>((ref) {
+  return MarcaRemoteDataSource(ref.watch(dioProvider));
+});

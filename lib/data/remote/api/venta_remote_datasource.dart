@@ -1,7 +1,7 @@
 // lib/data/remote/api/venta_remote_datasource.dart
 import 'package:dio/dio.dart';
 import 'package:flutter_inventario_app/data/remote/api/dio_client.dart';
-import 'package:flutter_inventario_app/presentation/domain/model/venta.dart';
+import 'package:flutter_inventario_app/domain/model/venta.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class VentaRemoteDatasource {
@@ -42,7 +42,7 @@ class VentaRemoteDatasource {
     }
   }
 
-  /// Anula una venta existente (no se borra el registro histórico).
+  /// Anula una venta existente (no se borra el registro histÃ³rico).
   Future<Venta> anularVenta(int id) async {
     try {
       final response = await _dio.patch('$_basePath$id/', data: {
@@ -65,7 +65,8 @@ class VentaRemoteDatasource {
   }
 }
 
+
+
 final ventaDatasourceProvider = Provider<VentaRemoteDatasource>((ref) {
-  final dio = ref.watch(dioProvider);
-  return VentaRemoteDatasource(dio);
+  return VentaRemoteDatasource(ref.watch(dioProvider));
 });

@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../theme/app_colors.dart';
 import '../providers/auth_provider.dart';
+import '../providers/profile_provider.dart';
+import 'user_avatar.dart';
 
 class AdminNavItem {
   final String   label;
@@ -14,6 +16,7 @@ class AdminNavItem {
 }
 
 const adminNavItems = [
+  AdminNavItem(label: 'Dashboard',       icon: Icons.dashboard_outlined,             route: '/admin'),
   AdminNavItem(label: 'Clientes',        icon: Icons.people_alt_outlined,            route: '/admin/clientes'),
   AdminNavItem(label: 'Turno de Caja',   icon: Icons.point_of_sale_rounded,          route: '/admin/turno-caja'),
   AdminNavItem(label: 'Registrar Venta', icon: Icons.shopping_cart_checkout_rounded, route: '/admin/venta'),
@@ -27,6 +30,10 @@ const adminNavItems = [
   AdminNavItem(label: 'Movimientos',  icon: Icons.swap_horiz,               route: '/admin/movimientos'),
   AdminNavItem(label: 'Ajustes',      icon: Icons.tune,                     route: '/admin/ajustes'),
   AdminNavItem(label: 'Traslados',    icon: Icons.local_shipping,           route: '/admin/traslados'),
+  AdminNavItem(label: 'Bodegas',      icon: Icons.store_mall_directory_outlined, route: '/admin/bodegas'),
+  AdminNavItem(label: 'Ubicaciones',  icon: Icons.place_outlined,           route: '/admin/ubicaciones'),
+  AdminNavItem(label: 'Stock en Bodegas', icon: Icons.inventory,            route: '/admin/stock'),
+  AdminNavItem(label: 'Alertas Stock',icon: Icons.warning_amber_rounded,    route: '/admin/alertas'),
   AdminNavItem(label: 'Marcas',         icon: Icons.branding_watermark, route: '/admin/marcas'),
   AdminNavItem(label: 'Categorías',     icon: Icons.category_outlined, route: '/admin/categorias'),
   AdminNavItem(label: 'Unidades', icon: Icons.square_foot, route: '/admin/unidades'),
@@ -59,6 +66,8 @@ class AdminShell extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(authProvider).user;
+    final profileAsync = ref.watch(profileProvider);
+    final avatarUrl = profileAsync.valueOrNull?.avatarUrl;
 
     return Scaffold(
       appBar: AppBar(
@@ -88,26 +97,10 @@ class AdminShell extends ConsumerWidget {
                 // Avatar
                 Row(
                   children: [
-                    Container(
-                      width:  48, height: 48,
-                      decoration: const BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: [AppColors.accent, AppColors.accentLight],
-                        ),
-                        shape: BoxShape.circle,
-                      ),
-                      child: Center(
-                        child: Text(
-                          user?.username.isNotEmpty == true
-                              ? user!.username[0].toUpperCase()
-                              : 'A',
-                          style: const TextStyle(
-                            color:      AppColors.onAccent,
-                            fontWeight: FontWeight.bold,
-                            fontSize:   20,
-                          ),
-                        ),
-                      ),
+                    UserAvatar(
+                      avatarUrl: avatarUrl,
+                      username: user?.username,
+                      radius: 24,
                     ),
                     const SizedBox(width: 12),
                     Column(

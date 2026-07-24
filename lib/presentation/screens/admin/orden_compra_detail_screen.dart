@@ -1,4 +1,4 @@
-// lib/presentation/screens/admin/orden_compra_detail_screen.dart
+﻿// lib/presentation/screens/admin/orden_compra_detail_screen.dart
 
 import 'package:flutter/material.dart';
 import 'package:flutter_inventario_app/presentation/widgets/numero_serie_form.dart';
@@ -7,14 +7,14 @@ import '../../../theme/app_colors.dart';
 import '../../providers/ordenes_compra_provider.dart';
 
 class OrdenCompraDetailScreen extends ConsumerWidget {
-  final int orderId;
-  const OrdenCompraDetailScreen({super.key, required this.orderId});
+  final int pedidoId;
+  const OrdenCompraDetailScreen({super.key, required this.pedidoId});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(ordenesCompraProvider);
     
-    final orden = state.ordenes.where((o) => o.id == orderId).firstOrNull;
+    final orden = state.ordenes.where((o) => o.id == pedidoId).firstOrNull;
 
     if (orden == null) {
       return const Center(child: Text('Orden no encontrada'));
@@ -48,7 +48,7 @@ class OrdenCompraDetailScreen extends ConsumerWidget {
                   ],
                 ),
                 const Divider(color: AppColors.border, height: 24),
-                Text('Fecha de Emisión: $fechaStr', style: const TextStyle(color: AppColors.textSecondary)),
+                Text('Fecha de EmisiÃ³n: $fechaStr', style: const TextStyle(color: AppColors.textSecondary)),
                 if (orden.usuario != null)
                   Text('Emitido por: ${orden.usuario}', style: const TextStyle(color: AppColors.textSecondary)),
                 const SizedBox(height: 8),

@@ -18,7 +18,6 @@ Future<void> showAbrirTurnoForm(BuildContext context, WidgetRef ref) {
       borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
     ),
     builder: (_) => ProviderScope(
-      parent: ProviderScope.containerOf(context),
       child: const _AbrirTurnoSheet(),
     ),
   );
@@ -176,7 +175,6 @@ Future<void> showCerrarTurnoForm(BuildContext context, WidgetRef ref) {
       borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
     ),
     builder: (_) => ProviderScope(
-      parent: ProviderScope.containerOf(context),
       child: const _CerrarTurnoSheet(),
     ),
   );

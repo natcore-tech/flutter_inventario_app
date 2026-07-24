@@ -31,7 +31,6 @@ Future<void> showOrdenCompraForm(BuildContext context, WidgetRef ref) {
       borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
     ),
     builder: (_) => ProviderScope(
-      parent: ProviderScope.containerOf(context),
       child: FractionallySizedBox(
         heightFactor: 0.9,
         child: const OrdenCompraFormSheet(),
@@ -169,7 +168,7 @@ class _OrdenCompraFormSheetState extends ConsumerState<OrdenCompraFormSheet> {
                   ],
 
                   DropdownButtonFormField<int>(
-                    value: _proveedorIdSeleccionado,
+                   initialValue: _proveedorIdSeleccionado,
                     decoration: const InputDecoration(labelText: 'Proveedor *'),
                     dropdownColor: AppColors.surface2,
                     style: const TextStyle(color: AppColors.textPrimary),

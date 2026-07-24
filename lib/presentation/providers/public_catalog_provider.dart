@@ -1,8 +1,9 @@
 // lib/presentation/providers/public_catalog_provider.dart
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../domain/model/producto.dart';
-import '../../data/remote/api/producto_remote_datasource.dart';
+import 'package:flutter_inventario_app/domain/model/producto.dart';
+import 'package:flutter_inventario_app/domain/repository/producto_repository.dart';
+import 'package:flutter_inventario_app/data/repository/producto_repository_impl.dart';
 import 'producto_provider.dart';
 
 class PublicCatalogState {
@@ -30,7 +31,7 @@ class PublicCatalogState {
 }
 
 class PublicCatalogNotifier extends StateNotifier<PublicCatalogState> {
-  final ProductoRemoteDataSource _datasource;
+  final ProductoRepository _datasource;
 
   PublicCatalogNotifier(this._datasource) : super(const PublicCatalogState()) {
     cargarDisponibles();
@@ -42,11 +43,11 @@ class PublicCatalogNotifier extends StateNotifier<PublicCatalogState> {
       final lista = await _datasource.getProductosDisponibles();
       state = state.copyWith(isLoading: false, productos: lista);
     } catch (e) {
-      state = state.copyWith(isLoading: false, error: 'Error al cargar el catálogo.');
+      state = state.copyWith(isLoading: false, error: 'Error al cargar el catÃ¡logo.');
     }
   }
 }
 
 final publicCatalogProvider = StateNotifierProvider<PublicCatalogNotifier, PublicCatalogState>((ref) {
-  return PublicCatalogNotifier(ref.watch(productoDatasourceProvider));
+  return PublicCatalogNotifier(ref.watch(productoRepositoryProvider));
 });

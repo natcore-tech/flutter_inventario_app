@@ -1,7 +1,7 @@
 // lib/data/remote/api/cliente_remote_datasource.dart
 import 'package:dio/dio.dart';
 import 'package:flutter_inventario_app/data/remote/api/dio_client.dart';
-import 'package:flutter_inventario_app/presentation/domain/model/cliente.dart';
+import 'package:flutter_inventario_app/domain/model/cliente.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class ClienteRemoteDatasource {
@@ -39,7 +39,8 @@ class ClienteRemoteDatasource {
   }
 }
 
+
+
 final clienteDatasourceProvider = Provider<ClienteRemoteDatasource>((ref) {
-  final dio = ref.watch(dioProvider);
-  return ClienteRemoteDatasource(dio);
+  return ClienteRemoteDatasource(ref.watch(dioProvider));
 });

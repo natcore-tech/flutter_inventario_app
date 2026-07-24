@@ -1,8 +1,9 @@
 // lib/presentation/providers/admin/turno_caja_provider.dart
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../data/remote/api/turno_caja_remote_datasource.dart';
-import '../../domain/model/turno_caja.dart';
+import 'package:flutter_inventario_app/domain/repository/turno_caja_repository.dart';
+import 'package:flutter_inventario_app/data/repository/turno_caja_repository_impl.dart';
+import 'package:flutter_inventario_app/domain/model/turno_caja.dart';
 
 class TurnoCajaState {
   final TurnoCaja? turnoActual; // null = no hay turno abierto
@@ -46,7 +47,7 @@ class TurnoCajaFormError extends TurnoCajaFormState {
 }
 
 class TurnoCajaNotifier extends StateNotifier<TurnoCajaState> {
-  final TurnoCajaRemoteDatasource _datasource;
+  final TurnoCajaRepository _datasource;
 
   TurnoCajaNotifier(this._datasource) : super(const TurnoCajaState()) {
     load();
@@ -106,5 +107,5 @@ class TurnoCajaNotifier extends StateNotifier<TurnoCajaState> {
 
 final turnoCajaProvider =
     StateNotifierProvider<TurnoCajaNotifier, TurnoCajaState>((ref) {
-  return TurnoCajaNotifier(ref.watch(turnoCajaDatasourceProvider));
+  return TurnoCajaNotifier(ref.watch(turnoCajaRepositoryProvider));
 });

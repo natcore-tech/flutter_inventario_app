@@ -20,7 +20,6 @@ Future<void> showUserForm(
       borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
     ),
     builder: (_) => ProviderScope(
-      parent: ProviderScope.containerOf(context),
       child:  UserFormSheet(initial: initial),
     ),
   );
@@ -310,7 +309,7 @@ class _ToggleCard extends StatelessWidget {
         Switch(
           value:       value,
           onChanged:   onChanged,
-          activeColor: AppColors.accent,
+          activeThumbColor: AppColors.accent,
         ),
       ],
     ),

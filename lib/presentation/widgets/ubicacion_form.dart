@@ -11,7 +11,7 @@ Future<void> showUbicacionForm(BuildContext context, WidgetRef ref, {UbicacionFi
     isScrollControlled: true,
     backgroundColor: AppColors.surface,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
-    builder: (_) => ProviderScope(parent: ProviderScope.containerOf(context), child: UbicacionFormSheet(initial: initial)),
+    builder: (_) => ProviderScope( child: UbicacionFormSheet(initial: initial)),
   );
 }
 

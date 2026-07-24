@@ -13,7 +13,6 @@ Future<void> showUnidadMedidaForm(BuildContext context, WidgetRef ref, {UnidadMe
     backgroundColor: AppColors.surface,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
     builder: (_) => ProviderScope(
-      parent: ProviderScope.containerOf(context),
       child: Padding(
         padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
         child: UnidadMedidaFormSheet(unidadAEditar: unidadAEditar),

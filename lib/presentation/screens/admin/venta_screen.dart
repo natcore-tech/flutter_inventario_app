@@ -1,11 +1,11 @@
-// lib/presentation/screens/admin/venta_screen.dart
+﻿// lib/presentation/screens/admin/venta_screen.dart
 
 import 'package:flutter/material.dart';
-import 'package:flutter_inventario_app/presentation/domain/model/venta.dart';
+import 'package:flutter_inventario_app/domain/model/venta.dart';
 import 'package:flutter_inventario_app/presentation/providers/venta_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../theme/app_colors.dart';
-import '../../domain/model/producto_lite.dart';
+import 'package:flutter_inventario_app/domain/model/producto_lite.dart';
 
 Color _estadoColor(EstadoVenta e) => switch (e) {
       EstadoVenta.pagada  => AppColors.success,
@@ -90,7 +90,7 @@ class VentasAdminScreen extends ConsumerWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Text('🧾', style: TextStyle(fontSize: 48)),
+                    const Text('ðŸ§¾', style: TextStyle(fontSize: 48)),
                     const SizedBox(height: 12),
                     Text(
                       state.search.isEmpty ? 'Sin ventas registradas' : 'Sin resultados',
@@ -323,16 +323,16 @@ class _VentaDetalleSheet extends ConsumerWidget {
       builder: (_) => AlertDialog(
         backgroundColor: AppColors.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: const Text('¿Anular esta venta?', style: TextStyle(color: AppColors.textPrimary)),
+        title: const Text('Â¿Anular esta venta?', style: TextStyle(color: AppColors.textPrimary)),
         content: const Text(
-          'La venta quedará marcada como anulada. Esta acción no se puede deshacer desde la app.',
+          'La venta quedarÃ¡ marcada como anulada. Esta acciÃ³n no se puede deshacer desde la app.',
           style: TextStyle(color: AppColors.textSecondary),
         ),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancelar')),
           TextButton(
             onPressed: () {
-              Navigator.pop(context); // cierra el diálogo de confirmación
+              Navigator.pop(context); // cierra el diÃ¡logo de confirmaciÃ³n
               Navigator.pop(context); // cierra el bottom sheet de detalle
               ref.read(ventasAdminProvider.notifier).anularVenta(venta.id);
             },
@@ -343,3 +343,4 @@ class _VentaDetalleSheet extends ConsumerWidget {
     );
   }
 }
+

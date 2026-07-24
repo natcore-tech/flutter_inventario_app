@@ -52,7 +52,8 @@ class TurnoCajaRemoteDatasource {
   }
 }
 
+
+
 final turnoCajaDatasourceProvider = Provider<TurnoCajaRemoteDatasource>((ref) {
-  final dio = ref.watch(dioProvider);
-  return TurnoCajaRemoteDatasource(dio);
+  return TurnoCajaRemoteDatasource(ref.watch(dioProvider));
 });

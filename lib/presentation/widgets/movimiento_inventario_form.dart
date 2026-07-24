@@ -13,7 +13,6 @@ Future<void> showMovimientoInventarioForm(BuildContext context, WidgetRef ref) {
     backgroundColor: AppColors.surface,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
     builder: (_) => ProviderScope(
-      parent: ProviderScope.containerOf(context),
       child: FractionallySizedBox(
         heightFactor: 0.85,
         child: const MovimientoInventarioFormSheet(),
@@ -125,7 +124,7 @@ class _MovimientoInventarioFormSheetState extends ConsumerState<MovimientoInvent
                   ],
 
                   DropdownButtonFormField<String>(
-                    value: _tipoSeleccionado,
+                   initialValue: _tipoSeleccionado,
                     decoration: const InputDecoration(labelText: 'Tipo de Movimiento'),
                     dropdownColor: AppColors.surface2,
                     style: const TextStyle(color: AppColors.textPrimary),

@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../theme/app_colors.dart';
 import '../../providers/cart_provider.dart';
 import '../../providers/auth_provider.dart';
-import '../../../data/remote/api/order_remote_datasource.dart';
+import '../../../data/remote/api/pedido_remote_datasource.dart';
 
 class CartScreen extends ConsumerWidget {
   const CartScreen({super.key});
@@ -21,7 +21,7 @@ class CartScreen extends ConsumerWidget {
           actions: [
             IconButton(
               icon: const Icon(Icons.receipt_long),
-              tooltip: 'Mis órdenes',
+              tooltip: 'Mis Ã³rdenes',
               onPressed: () => context.go('/orders'),
             ),
           ],
@@ -29,7 +29,7 @@ class CartScreen extends ConsumerWidget {
         backgroundColor: AppColors.background,
         body: const Center(
           child: Text(
-            'El carrito está vacío',
+            'El carrito estÃ¡ vacÃ­o',
             style: TextStyle(fontSize: 18, color: AppColors.textPrimary),
           ),
         ),
@@ -43,7 +43,7 @@ class CartScreen extends ConsumerWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.receipt_long),
-            tooltip: 'Mis órdenes',
+            tooltip: 'Mis Ã³rdenes',
             onPressed: () => context.go('/orders'),
           ),
         ],
@@ -74,7 +74,7 @@ class CartScreen extends ConsumerWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              it.product.name,
+                              it.producto.nombre,
                               style: const TextStyle(
                                 color: AppColors.textPrimary,
                                 fontWeight: FontWeight.w500,
@@ -82,7 +82,7 @@ class CartScreen extends ConsumerWidget {
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              '\$${it.product.price.toStringAsFixed(2)}',
+                              '\$${it.producto.precio.toStringAsFixed(2)}',
                               style: const TextStyle(
                                 color: AppColors.textSecondary,
                                 fontSize: 12,
@@ -97,10 +97,10 @@ class CartScreen extends ConsumerWidget {
                           IconButton(
                             onPressed: it.quantity > 1
                                 ? () => ref.read(cartProvider.notifier).updateQuantity(
-                                      it.product.id,
+                                      it.producto.id!,
                                       it.quantity - 1,
                                     )
-                                : () => ref.read(cartProvider.notifier).removeItem(it.product.id),
+                                : () => ref.read(cartProvider.notifier).removeItem(it.producto.id!),
                             icon: const Icon(Icons.remove_circle_outline),
                             iconSize: 28,
                             color: AppColors.textSecondary,
@@ -122,15 +122,15 @@ class CartScreen extends ConsumerWidget {
                           ),
                           const SizedBox(width: 8),
                           IconButton(
-                            onPressed: it.quantity < it.product.stock
-                                ? () => ref.read(cartProvider.notifier).updateQuantity(
-                                      it.product.id,
-                                      it.quantity + 1,
-                                    )
-                                : null,
+                              onPressed: it.quantity < it.producto.stock
+                                  ? () => ref.read(cartProvider.notifier).updateQuantity(
+                                        it.producto.id!,
+                                        it.quantity + 1,
+                                      )
+                                  : null,
                             icon: const Icon(Icons.add_circle_outline),
                             iconSize: 28,
-                            color: it.quantity < it.product.stock
+                            color: it.quantity < it.producto.stock
                                 ? AppColors.accent
                                 : AppColors.textFaint,
                             padding: EdgeInsets.zero,
@@ -190,19 +190,19 @@ Future<void> _confirmOrder(BuildContext context, WidgetRef ref, CartState state)
   if (!authState.isAuthenticated) {
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Debes iniciar sesión para confirmar una orden')),
+      const SnackBar(content: Text('Debes iniciar sesiÃ³n para confirmar una orden')),
     );
     context.go('/login');
     return;
   }
 
-  final datasource = ref.read(orderDatasourceProvider);
+  final datasource = ref.read(pedidoDatasourceProvider);
 
   final shouldConfirm = await showDialog<bool>(
     context: context,
     builder: (dialogContext) => AlertDialog(
       title: const Text('Confirmar orden'),
-      content: const Text('¿Deseas confirmar esta orden y enviar los productos?'),
+      content: const Text('Â¿Deseas confirmar esta orden y enviar los productos?'),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(dialogContext).pop(false),
@@ -222,11 +222,11 @@ Future<void> _confirmOrder(BuildContext context, WidgetRef ref, CartState state)
   if (shouldConfirm != true) return;
 
   try {
-    final order = await datasource.createOrder();
+    final pedido = await datasource.createOrder();
     for (final item in state.items) {
-      await datasource.addItem(order.id, item.product.id, item.quantity);
+      await datasource.addItem(pedido.id!, item.producto.id!, item.quantity);
     }
-    final confirmedOrder = await datasource.confirmOrder(order.id);
+    final confirmedOrder = await datasource.confirmOrder(pedido.id!);
 
     ref.read(cartProvider.notifier).clearCart();
     if (!context.mounted) return;
@@ -241,3 +241,8 @@ Future<void> _confirmOrder(BuildContext context, WidgetRef ref, CartState state)
     );
   }
 }
+
+
+
+
+

@@ -1,8 +1,9 @@
 // lib/presentation/providers/categoria_provider.dart
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../domain/model/categoria.dart';
-import '../../data/remote/api/categoria_remote_datasource.dart';
+import 'package:flutter_inventario_app/domain/model/categoria.dart';
+import 'package:flutter_inventario_app/domain/repository/categoria_repository.dart';
+import 'package:flutter_inventario_app/data/repository/categoria_repository_impl.dart';
 import '../../data/remote/api/dio_client.dart';
 import '../../core/error/api_exception.dart';
 
@@ -32,7 +33,7 @@ class CategoriasState {
 }
 
 class CategoriasNotifier extends StateNotifier<CategoriasState> {
-  final CategoriaRemoteDataSource _datasource;
+  final CategoriaRepository _datasource;
 
   CategoriasNotifier(this._datasource) : super(const CategoriasState());
 
@@ -44,7 +45,7 @@ class CategoriasNotifier extends StateNotifier<CategoriasState> {
     } on ApiException catch (e) {
       state = state.copyWith(isLoading: false, error: e.message);
     } catch (e) {
-      state = state.copyWith(isLoading: false, error: 'Error inesperado al cargar las categorías.');
+      state = state.copyWith(isLoading: false, error: 'Error inesperado al cargar las categorÃ­as.');
     }
   }
 
@@ -68,7 +69,7 @@ class CategoriasNotifier extends StateNotifier<CategoriasState> {
       state = state.copyWith(isLoading: false, error: e.message);
       return false;
     } catch (e) {
-      state = state.copyWith(isLoading: false, error: 'Error al guardar la categoría.');
+      state = state.copyWith(isLoading: false, error: 'Error al guardar la categorÃ­a.');
       return false;
     }
   }
@@ -84,7 +85,7 @@ class CategoriasNotifier extends StateNotifier<CategoriasState> {
       state = state.copyWith(isLoading: false, error: e.message);
       return false;
     } catch (e) {
-      state = state.copyWith(isLoading: false, error: 'Error al eliminar la categoría.');
+      state = state.copyWith(isLoading: false, error: 'Error al eliminar la categorÃ­a.');
       return false;
     }
   }
@@ -96,10 +97,8 @@ class CategoriasNotifier extends StateNotifier<CategoriasState> {
   }
 }
 
-final categoriaDatasourceProvider = Provider<CategoriaRemoteDataSource>((ref) {
-  return CategoriaRemoteDataSource(ref.watch(dioProvider));
-});
+
 
 final categoriasProvider = StateNotifierProvider<CategoriasNotifier, CategoriasState>((ref) {
-  return CategoriasNotifier(ref.watch(categoriaDatasourceProvider));
+  return CategoriasNotifier(ref.watch(categoriaRepositoryProvider));
 });

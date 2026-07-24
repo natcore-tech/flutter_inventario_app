@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/error/api_exception.dart';
 import 'dio_client.dart';
 import '../../local/secure_storage.dart';
-import '../../../domain/model/auth_models.dart';
+import 'package:flutter_inventario_app/domain/model/auth_models.dart';
 
 abstract class AuthRemoteDatasource {
   Future<LoggedUser> login(String username, String password);
@@ -92,7 +92,7 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
     }
   }
 
-  // CORREGIDO: Estos métodos ahora están dentro de la clase AuthRemoteDatasourceImpl
+  // CORREGIDO: Estos mÃ©todos ahora estÃ¡n dentro de la clase AuthRemoteDatasourceImpl
   @override
   Future<void> requestPasswordReset(String email) async {
     try {
@@ -128,9 +128,10 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
   }
 } // Fin de la clase AuthRemoteDatasourceImpl
 
+
+
 final authDatasourceProvider = Provider<AuthRemoteDatasource>((ref) {
-  return AuthRemoteDatasourceImpl(
-    ref.watch(dioProvider),
-    ref.watch(secureStorageProvider),
-  );
+  return AuthRemoteDatasourceImpl(ref.watch(dioProvider), ref.watch(secureStorageProvider));
 });
+
+

@@ -1,8 +1,9 @@
 // lib/presentation/providers/marca_provider.dart
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../domain/model/marca.dart';
-import '../../data/remote/api/marca_remote_datasource.dart';
+import 'package:flutter_inventario_app/domain/model/marca.dart';
+import 'package:flutter_inventario_app/domain/repository/marca_repository.dart';
+import 'package:flutter_inventario_app/data/repository/marca_repository_impl.dart';
 import '../../data/remote/api/dio_client.dart';
 import '../../core/error/api_exception.dart';
 
@@ -32,7 +33,7 @@ class MarcasState {
 }
 
 class MarcasNotifier extends StateNotifier<MarcasState> {
-  final MarcaRemoteDataSource _datasource;
+  final MarcaRepository _datasource;
 
   MarcasNotifier(this._datasource) : super(const MarcasState());
 
@@ -83,7 +84,7 @@ class MarcasNotifier extends StateNotifier<MarcasState> {
       state = state.copyWith(isLoading: false, marcas: lista);
       return true;
     } on ApiException catch (e) {
-      // Aquí se atrapará el mensaje "No se puede eliminar la marca porque tiene productos..."
+      // AquÃ­ se atraparÃ¡ el mensaje "No se puede eliminar la marca porque tiene productos..."
       state = state.copyWith(isLoading: false, error: e.message);
       return false;
     } catch (e) {
@@ -99,10 +100,8 @@ class MarcasNotifier extends StateNotifier<MarcasState> {
   }
 }
 
-final marcaDatasourceProvider = Provider<MarcaRemoteDataSource>((ref) {
-  return MarcaRemoteDataSource(ref.watch(dioProvider));
-});
+
 
 final marcasProvider = StateNotifierProvider<MarcasNotifier, MarcasState>((ref) {
-  return MarcasNotifier(ref.watch(marcaDatasourceProvider));
+  return MarcasNotifier(ref.watch(marcaRepositoryProvider));
 });

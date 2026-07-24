@@ -1,8 +1,9 @@
 // lib/presentation/providers/numero_serie_provider.dart
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../domain/model/numero_serie.dart';
-import '../../data/remote/api/numero_serie_remote_datasource.dart';
+import 'package:flutter_inventario_app/domain/model/numero_serie.dart';
+import 'package:flutter_inventario_app/domain/repository/numero_serie_repository.dart';
+import 'package:flutter_inventario_app/data/repository/numero_serie_repository_impl.dart';
 import '../../data/remote/api/dio_client.dart';
 import '../../core/error/api_exception.dart';
 
@@ -32,7 +33,7 @@ class NumerosSerieState {
 }
 
 class NumerosSerieNotifier extends StateNotifier<NumerosSerieState> {
-  final NumeroSerieRemoteDataSource _datasource;
+  final NumeroSerieRepository _datasource;
 
   NumerosSerieNotifier(this._datasource) : super(const NumerosSerieState());
 
@@ -44,7 +45,7 @@ class NumerosSerieNotifier extends StateNotifier<NumerosSerieState> {
     } on ApiException catch (e) {
       state = state.copyWith(isLoading: false, error: e.message);
     } catch (e) {
-      state = state.copyWith(isLoading: false, error: 'Error inesperado al cargar los números de serie.');
+      state = state.copyWith(isLoading: false, error: 'Error inesperado al cargar los nÃºmeros de serie.');
     }
   }
 
@@ -62,7 +63,7 @@ class NumerosSerieNotifier extends StateNotifier<NumerosSerieState> {
       state = state.copyWith(isLoading: false, error: e.message);
       return false;
     } catch (e) {
-      state = state.copyWith(isLoading: false, error: 'Error al registrar el número de serie.');
+      state = state.copyWith(isLoading: false, error: 'Error al registrar el nÃºmero de serie.');
       return false;
     }
   }
@@ -107,10 +108,8 @@ class NumerosSerieNotifier extends StateNotifier<NumerosSerieState> {
 }
 
 
-final numeroSerieDatasourceProvider = Provider<NumeroSerieRemoteDataSource>((ref) {
-  return NumeroSerieRemoteDataSource(ref.watch(dioProvider));
-});
+
 
 final numerosSerieProvider = StateNotifierProvider<NumerosSerieNotifier, NumerosSerieState>((ref) {
-  return NumerosSerieNotifier(ref.watch(numeroSerieDatasourceProvider));
+  return NumerosSerieNotifier(ref.watch(numeroSerieRepositoryProvider));
 });

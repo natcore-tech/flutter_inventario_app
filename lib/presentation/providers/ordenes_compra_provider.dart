@@ -1,8 +1,9 @@
 // lib/presentation/providers/ordenes_compra_provider.dart
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../domain/model/orden_compra.dart';
-import '../../data/remote/api/orden_compra_remote_datasource.dart';
+import 'package:flutter_inventario_app/domain/model/orden_compra.dart';
+import 'package:flutter_inventario_app/domain/repository/orden_compra_repository.dart';
+import 'package:flutter_inventario_app/data/repository/orden_compra_repository_impl.dart';
 import '../../data/remote/api/dio_client.dart';
 import '../../core/error/api_exception.dart';
 
@@ -32,7 +33,7 @@ class OrdenesCompraState {
 }
 
 class OrdenesCompraNotifier extends StateNotifier<OrdenesCompraState> {
-  final OrdenCompraRemoteDataSource _datasource;
+  final OrdenCompraRepository _datasource;
 
   OrdenesCompraNotifier(this._datasource) : super(const OrdenesCompraState());
 
@@ -44,7 +45,7 @@ class OrdenesCompraNotifier extends StateNotifier<OrdenesCompraState> {
     } on ApiException catch (e) {
       state = state.copyWith(isLoading: false, error: e.message);
     } catch (e) {
-      state = state.copyWith(isLoading: false, error: 'Error inesperado al cargar las órdenes de compra.');
+      state = state.copyWith(isLoading: false, error: 'Error inesperado al cargar las Ã³rdenes de compra.');
     }
   }
 
@@ -107,10 +108,8 @@ class OrdenesCompraNotifier extends StateNotifier<OrdenesCompraState> {
 }
 
 
-final ordenCompraDatasourceProvider = Provider<OrdenCompraRemoteDataSource>((ref) {
-  return OrdenCompraRemoteDataSource(ref.watch(dioProvider));
-});
+
 
 final ordenesCompraProvider = StateNotifierProvider<OrdenesCompraNotifier, OrdenesCompraState>((ref) {
-  return OrdenesCompraNotifier(ref.watch(ordenCompraDatasourceProvider));
+  return OrdenesCompraNotifier(ref.watch(ordenCompraRepositoryProvider));
 });

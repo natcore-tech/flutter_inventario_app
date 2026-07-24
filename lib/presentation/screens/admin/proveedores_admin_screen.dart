@@ -1,9 +1,9 @@
-// lib/presentation/screens/admin/proveedores_admin_screen.dart
+﻿// lib/presentation/screens/admin/proveedores_admin_screen.dart
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../theme/app_colors.dart';
-import '../../../domain/model/proveedor.dart';
+import 'package:flutter_inventario_app/domain/model/proveedor.dart';
 import '../../providers/proveedores_provider.dart';
 import '../../widgets/proveedor_form.dart';
 
@@ -112,7 +112,7 @@ class _ProveedoresAdminScreenState extends ConsumerState<ProveedoresAdminScreen>
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Text('🏢', style: TextStyle(fontSize: 48)),
+                    const Text('ðŸ¢', style: TextStyle(fontSize: 48)),
                     const SizedBox(height: 12),
                     Text(
                       _searchQuery.isEmpty ? 'Sin proveedores' : 'Sin resultados',
@@ -162,11 +162,11 @@ class _ProveedoresAdminScreenState extends ConsumerState<ProveedoresAdminScreen>
         backgroundColor: AppColors.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Text(
-          '¿Eliminar proveedor?',
+          'Â¿Eliminar proveedor?',
           style: TextStyle(color: AppColors.textPrimary),
         ),
         content: Text(
-          '"${p.nombre}" se eliminará permanentemente. Si tiene órdenes de compra asociadas, el servidor rechazará la eliminación por seguridad.',
+          '"${p.nombre}" se eliminarÃ¡ permanentemente. Si tiene Ã³rdenes de compra asociadas, el servidor rechazarÃ¡ la eliminaciÃ³n por seguridad.',
           style: const TextStyle(color: AppColors.textSecondary),
         ),
         actions: [
@@ -267,7 +267,7 @@ class _ProveedorCard extends StatelessWidget {
                 ),
                 if (proveedor.telefono.isNotEmpty)
                   Text(
-                    '📞 ${proveedor.telefono}',
+                    'ðŸ“ž ${proveedor.telefono}',
                     style: const TextStyle(
                       color: AppColors.textSecondary, fontSize: 12,
                     ),

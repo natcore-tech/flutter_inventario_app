@@ -1,8 +1,9 @@
 // lib/presentation/providers/users_admin_provider.dart
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../data/remote/api/user_remote_datasource.dart';
-import '../../domain/model/user.dart';
+import 'package:flutter_inventario_app/domain/repository/user_repository.dart';
+import 'package:flutter_inventario_app/data/repository/user_repository_impl.dart';
+import 'package:flutter_inventario_app/domain/model/user.dart';
 
 enum UserRoleFilter { all, clients, staff, active, inactive }
 
@@ -16,7 +17,7 @@ extension UserRoleFilterLabel on UserRoleFilter {
   };
 }
 
-// ── Estados del formulario ───────────────────────────────────────
+// â”€â”€ Estados del formulario â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 sealed class UserFormState { const UserFormState(); }
 class UserFormIdle    extends UserFormState { const UserFormIdle(); }
 class UserFormSaving  extends UserFormState { const UserFormSaving(); }
@@ -29,7 +30,7 @@ class UserFormError extends UserFormState {
   const UserFormError(this.message);
 }
 
-// ── Estado principal ─────────────────────────────────────────────
+// â”€â”€ Estado principal â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 class UsersAdminState {
   final List<User>     users;
   final bool           isLoading;
@@ -83,9 +84,9 @@ class UsersAdminState {
   );
 }
 
-// ── Notifier ─────────────────────────────────────────────────────
+// â”€â”€ Notifier â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 class UsersAdminNotifier extends StateNotifier<UsersAdminState> {
-  final UserRemoteDatasource _datasource;
+  final UserRepository _datasource;
 
   UsersAdminNotifier(this._datasource) : super(const UsersAdminState()) {
     load();
@@ -112,7 +113,7 @@ class UsersAdminNotifier extends StateNotifier<UsersAdminState> {
   void setRoleFilter(UserRoleFilter f) => state = state.copyWith(roleFilter: f);
   void resetFormState()                => state = state.copyWith(formState: const UserFormIdle());
 
-  // Toggle staff — optimista
+  // Toggle staff â€” optimista
   void toggleStaff(int id, bool isStaff) {
     state = state.copyWith(
       users: state.users.map((u) =>
@@ -139,7 +140,7 @@ class UsersAdminNotifier extends StateNotifier<UsersAdminState> {
     }
   }
 
-  // Toggle activo — optimista con confirmación del servidor
+  // Toggle activo â€” optimista con confirmaciÃ³n del servidor
   void toggleActive(int id) {
     final user = state.users.firstWhere((u) => u.id == id);
     final next = !user.isActive;
@@ -209,5 +210,5 @@ class UsersAdminNotifier extends StateNotifier<UsersAdminState> {
 
 final usersAdminProvider =
     StateNotifierProvider<UsersAdminNotifier, UsersAdminState>((ref) {
-  return UsersAdminNotifier(ref.watch(userDatasourceProvider));
+  return UsersAdminNotifier(ref.watch(userRepositoryProvider));
 });

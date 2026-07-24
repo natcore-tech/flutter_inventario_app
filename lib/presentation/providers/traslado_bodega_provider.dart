@@ -1,8 +1,9 @@
 // lib/presentation/providers/traslado_bodega_provider.dart
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../domain/model/traslado_bodega.dart';
-import '../../data/remote/api/traslado_bodega_remote_datasource.dart';
+import 'package:flutter_inventario_app/domain/model/traslado_bodega.dart';
+import 'package:flutter_inventario_app/domain/repository/traslado_bodega_repository.dart';
+import 'package:flutter_inventario_app/data/repository/traslado_bodega_repository_impl.dart';
 import '../../data/remote/api/dio_client.dart';
 import '../../core/error/api_exception.dart';
 
@@ -32,7 +33,7 @@ class TrasladosBodegaState {
 }
 
 class TrasladosBodegaNotifier extends StateNotifier<TrasladosBodegaState> {
-  final TrasladoBodegaRemoteDataSource _datasource;
+  final TrasladoBodegaRepository _datasource;
 
   TrasladosBodegaNotifier(this._datasource) : super(const TrasladosBodegaState());
 
@@ -105,10 +106,8 @@ class TrasladosBodegaNotifier extends StateNotifier<TrasladosBodegaState> {
   }
 }
 
-final trasladoDatasourceProvider = Provider<TrasladoBodegaRemoteDataSource>((ref) {
-  return TrasladoBodegaRemoteDataSource(ref.watch(dioProvider));
-});
+
 
 final trasladosBodegaProvider = StateNotifierProvider<TrasladosBodegaNotifier, TrasladosBodegaState>((ref) {
-  return TrasladosBodegaNotifier(ref.watch(trasladoDatasourceProvider));
+  return TrasladosBodegaNotifier(ref.watch(trasladoBodegaRepositoryProvider));
 });

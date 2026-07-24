@@ -17,7 +17,6 @@ Future<void> showProductoForm(BuildContext context, WidgetRef ref, {Producto? pr
     backgroundColor: AppColors.surface,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
     builder: (_) => ProviderScope(
-      parent: ProviderScope.containerOf(context),
       child: FractionallySizedBox(
         heightFactor: 0.9, // Muy alto porque tiene muchos campos
         child: ProductoFormSheet(productoAEditar: productoAEditar),
@@ -210,7 +209,7 @@ class _ProductoFormSheetState extends ConsumerState<ProductoFormSheet> {
                   SwitchListTile(
                     title: const Text('Producto Activo', style: TextStyle(color: AppColors.textPrimary)),
                     value: _esActivo,
-                    activeColor: AppColors.accent,
+                    activeThumbColor: AppColors.accent,
                     contentPadding: EdgeInsets.zero,
                     onChanged: (val) => setState(() => _esActivo = val),
                   ),

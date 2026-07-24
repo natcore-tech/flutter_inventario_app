@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../theme/app_colors.dart';
 import '../../core/utils/validators.dart';
-import '../domain/model/cliente.dart';
+import '../../domain/model/cliente.dart';
 import '../providers/clientes_admin_provider.dart';
 
 Future<void> showClienteForm(
@@ -20,7 +20,6 @@ Future<void> showClienteForm(
       borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
     ),
     builder: (_) => ProviderScope(
-      parent: ProviderScope.containerOf(context),
       child:  ClienteFormSheet(initial: initial),
     ),
   );

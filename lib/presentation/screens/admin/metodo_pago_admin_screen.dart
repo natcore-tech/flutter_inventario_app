@@ -1,6 +1,6 @@
-// lib/presentation/screens/admin/metodo_pago_admin_screen.dart
+﻿// lib/presentation/screens/admin/metodo_pago_admin_screen.dart
 import 'package:flutter/material.dart';
-import 'package:flutter_inventario_app/presentation/domain/model/metodo_pago.dart';
+import 'package:flutter_inventario_app/domain/model/metodo_pago.dart';
 import 'package:flutter_inventario_app/presentation/providers/metodo_pago_admin_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../theme/app_colors.dart';
@@ -27,9 +27,9 @@ class MetodoPagoAdminScreen extends ConsumerWidget {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('Métodos de Pago',
+                      const Text('MÃ©todos de Pago',
                           style: TextStyle(color: AppColors.textPrimary, fontSize: 22, fontWeight: FontWeight.bold)),
-                      Text('${state.metodos.length} métodos',
+                      Text('${state.metodos.length} mÃ©todos',
                           style: const TextStyle(color: AppColors.textSecondary, fontSize: 13)),
                     ],
                   ),
@@ -45,7 +45,7 @@ class MetodoPagoAdminScreen extends ConsumerWidget {
               TextField(
                 onChanged: ref.read(metodoPagoAdminProvider.notifier).setSearch,
                 decoration: const InputDecoration(
-                  hintText: 'Buscar método de pago...',
+                  hintText: 'Buscar mÃ©todo de pago...',
                   prefixIcon: Icon(Icons.search_rounded, color: AppColors.textSecondary),
                 ),
                 style: const TextStyle(color: AppColors.textPrimary),
@@ -79,10 +79,10 @@ class MetodoPagoAdminScreen extends ConsumerWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Text('💳', style: TextStyle(fontSize: 48)),
+                    const Text('ðŸ’³', style: TextStyle(fontSize: 48)),
                     const SizedBox(height: 12),
                     Text(
-                      state.search.isEmpty ? 'Sin métodos de pago' : 'Sin resultados',
+                      state.search.isEmpty ? 'Sin mÃ©todos de pago' : 'Sin resultados',
                       style: const TextStyle(color: AppColors.textPrimary, fontSize: 18, fontWeight: FontWeight.bold),
                     ),
                   ],
@@ -113,8 +113,8 @@ class MetodoPagoAdminScreen extends ConsumerWidget {
       builder: (_) => AlertDialog(
         backgroundColor: AppColors.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: const Text('¿Eliminar método de pago?', style: TextStyle(color: AppColors.textPrimary)),
-        content: Text('"${m.nombre}" se eliminará permanentemente.',
+        title: const Text('Â¿Eliminar mÃ©todo de pago?', style: TextStyle(color: AppColors.textPrimary)),
+        content: Text('"${m.nombre}" se eliminarÃ¡ permanentemente.',
             style: const TextStyle(color: AppColors.textSecondary)),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancelar')),

@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../theme/app_colors.dart';
 import '../../../core/utils/formatters.dart';
-import '../../../domain/model/order.dart';
+import 'package:flutter_inventario_app/domain/model/pedido.dart';
 import '../../providers/dashboard_provider.dart';
 import '../../widgets/kpi_card.dart';
 
@@ -24,7 +24,7 @@ class DashboardScreen extends ConsumerWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Text('⚠️', style: TextStyle(fontSize: 48)),
+              const Text('âš ï¸', style: TextStyle(fontSize: 48)),
               const SizedBox(height: 12),
               Text(msg, style: const TextStyle(color: AppColors.error),
                   textAlign: TextAlign.center),
@@ -60,7 +60,7 @@ class _DashboardContent extends ConsumerWidget {
         padding: const EdgeInsets.all(16),
         children: [
 
-          // ── Header ────────────────────────────────────────
+          // â”€â”€ Header â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -81,7 +81,7 @@ class _DashboardContent extends ConsumerWidget {
           ),
           const SizedBox(height: 20),
 
-          // ── KPIs fila 1 ───────────────────────────────────
+          // â”€â”€ KPIs fila 1 â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
           Row(
             children: [
               Expanded(
@@ -99,7 +99,7 @@ class _DashboardContent extends ConsumerWidget {
               const SizedBox(width: 12),
               Expanded(
                 child: KpiCard(
-                  title:    'Categorías activas',
+                  title:    'CategorÃ­as activas',
                   value:    '${data.activeCategories}',
                   subtitle: '${data.totalCategories} total',
                   icon:     Icons.category_outlined,
@@ -111,7 +111,7 @@ class _DashboardContent extends ConsumerWidget {
           ),
           const SizedBox(height: 12),
 
-          // ── KPIs fila 2 ───────────────────────────────────
+          // â”€â”€ KPIs fila 2 â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
           Row(
             children: [
               Expanded(
@@ -141,12 +141,12 @@ class _DashboardContent extends ConsumerWidget {
           ),
           const SizedBox(height: 12),
 
-          // ── KPIs fila 3 — financieros ─────────────────────
+          // â”€â”€ KPIs fila 3 â€” financieros â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
           Row(
             children: [
               Expanded(
                 child: KpiCard(
-                  title:  'Facturación total',
+                  title:  'FacturaciÃ³n total',
                   value:  formatPrice(data.totalRevenue),
                   icon:   Icons.trending_up_rounded,
                   color:  AppColors.accent,
@@ -166,7 +166,7 @@ class _DashboardContent extends ConsumerWidget {
           ),
           const SizedBox(height: 20),
 
-          // ── Pedidos por estado — barras ───────────────────
+          // â”€â”€ Pedidos por estado â€” barras â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
           if (data.ordersByStatus.isNotEmpty) ...[
             _SectionCard(
               title:     'Pedidos por estado',
@@ -174,7 +174,7 @@ class _DashboardContent extends ConsumerWidget {
               onAction:  () => context.go('/admin/orders'),
               child: Column(
                 children: data.ordersByStatus.entries.map((entry) {
-                  final status  = OrderStatus.fromValue(entry.key);
+                  final status  = PedidoStatus.fromValue(entry.key);
                   final count   = entry.value;
                   final total   = data.totalOrders.clamp(1, 999999);
                   final pct     = (count / total).clamp(0.02, 1.0);
@@ -218,25 +218,25 @@ class _DashboardContent extends ConsumerWidget {
             const SizedBox(height: 14),
           ],
 
-          // ── Stock bajo ────────────────────────────────────
+          // â”€â”€ Stock bajo â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
           _SectionCard(
             title:      'Stock bajo',
             titleIcon:  Icons.warning_amber_rounded,
             titleColor: AppColors.warning,
             actionLabel:'Gestionar',
             onAction:   () => context.go('/admin/products'),
-            child: data.lowStockProducts.isEmpty
+            child: data.lowStockProductos.isEmpty
                 ? const Center(
                     child: Padding(
                       padding: EdgeInsets.symmetric(vertical: 8),
                       child:   Text(
-                        '✅ Sin alertas de stock',
+                        'âœ… Sin alertas de stock',
                         style: TextStyle(color: AppColors.success, fontSize: 13),
                       ),
                     ),
                   )
                 : Column(
-                    children: data.lowStockProducts.map((p) {
+                    children: data.lowStockProductos.map((p) {
                       final isOut = p.stock == 0;
                       return GestureDetector(
                         onTap: () => context.go('/admin/products'),
@@ -254,7 +254,7 @@ class _DashboardContent extends ConsumerWidget {
                             children: [
                               Expanded(
                                 child: Text(
-                                  p.name,
+                                  p.nombre,
                                   style: const TextStyle(
                                     color:    AppColors.textPrimary,
                                     fontSize: 13,
@@ -290,13 +290,13 @@ class _DashboardContent extends ConsumerWidget {
           ),
           const SizedBox(height: 14),
 
-          // ── Acciones rápidas ──────────────────────────────
+          // â”€â”€ Acciones rÃ¡pidas â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
           _SectionCard(
-            title: '⚡ Acciones rápidas',
+            title: 'âš¡ Acciones rÃ¡pidas',
             child: Wrap(
               spacing: 8, runSpacing: 8,
               children: [
-                ('+ Categoría', AppColors.info,    '/admin/categories'),
+                ('+ CategorÃ­a', AppColors.info,    '/admin/categories'),
                 ('+ Producto',  AppColors.accent,  '/admin/products'),
                 ('Ver pedidos', AppColors.success,  '/admin/orders'),
                 ('Usuarios',    AppColors.warning,  '/admin/users'),
@@ -379,7 +379,7 @@ class _SectionCard extends StatelessWidget {
               GestureDetector(
                 onTap: onAction,
                 child: Text(
-                  '$actionLabel →',
+                  '$actionLabel â†’',
                   style: const TextStyle(
                     color: AppColors.accent, fontSize: 12, fontWeight: FontWeight.w600,
                   ),
@@ -393,3 +393,4 @@ class _SectionCard extends StatelessWidget {
     ),
   );
 }
+

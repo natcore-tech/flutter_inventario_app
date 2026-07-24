@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../domain/model/stock_bodega.dart';
+import 'package:flutter_inventario_app/domain/model/stock_bodega.dart';
+import 'package:flutter_inventario_app/data/repository/stock_bodega_repository_impl.dart';
 import '../../data/repository/stock_bodega_repository_impl.dart';
 
 class StockBodegasAdminNotifier extends AsyncNotifier<List<StockBodega>> {

@@ -11,7 +11,7 @@ Future<void> showAlertaForm(BuildContext context, WidgetRef ref, {AlertaStockMin
     isScrollControlled: true,
     backgroundColor: AppColors.surface,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
-    builder: (_) => ProviderScope(parent: ProviderScope.containerOf(context), child: AlertaFormSheet(initial: initial)),
+    builder: (_) => ProviderScope( child: AlertaFormSheet(initial: initial)),
   );
 }
 
@@ -62,7 +62,7 @@ class _AlertaFormSheetState extends ConsumerState<AlertaFormSheet> {
             TextFormField(controller: _cantidadCtrl, keyboardType: TextInputType.number, style: const TextStyle(color: AppColors.textPrimary), decoration: const InputDecoration(labelText: 'Cantidad Mínima *'), validator: (v) => validateRequired(v, 'Cantidad')),
             const SizedBox(height: 12),
             TextFormField(controller: _emailCtrl, keyboardType: TextInputType.emailAddress, style: const TextStyle(color: AppColors.textPrimary), decoration: const InputDecoration(labelText: 'Email Notificación *'), validator: validateEmail),
-            SwitchListTile(title: const Text('Activa', style: TextStyle(color: AppColors.textPrimary)), activeColor: AppColors.accent, value: _activa, onChanged: (v) => setState(() => _activa = v)),
+            SwitchListTile(title: const Text('Activa', style: TextStyle(color: AppColors.textPrimary)), activeThumbColor: AppColors.accent, value: _activa, onChanged: (v) => setState(() => _activa = v)),
             ElevatedButton(onPressed: _submit, child: Text(widget.initial != null ? 'Actualizar' : 'Crear')),
             const SizedBox(height: 20),
           ],

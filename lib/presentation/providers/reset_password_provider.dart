@@ -1,7 +1,8 @@
 // lib/presentation/providers/reset_password_provider.dart
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../data/remote/api/auth_remote_datasource.dart';
+import 'package:flutter_inventario_app/domain/repository/auth_repository.dart';
+import 'package:flutter_inventario_app/data/repository/auth_repository_impl.dart';
 
 sealed class ResetPasswordState {
   const ResetPasswordState();
@@ -17,7 +18,7 @@ class ResetPasswordError extends ResetPasswordState {
 }
 
 class ResetPasswordNotifier extends StateNotifier<ResetPasswordState> {
-  final AuthRemoteDatasource _datasource;
+  final AuthRepository _datasource;
 
   ResetPasswordNotifier(this._datasource) : super(const ResetPasswordIdle());
 
@@ -51,5 +52,5 @@ class ResetPasswordNotifier extends StateNotifier<ResetPasswordState> {
 
 final resetPasswordProvider = StateNotifierProvider.autoDispose<
     ResetPasswordNotifier, ResetPasswordState>((ref) {
-  return ResetPasswordNotifier(ref.watch(authDatasourceProvider));
+  return ResetPasswordNotifier(ref.watch(authRepositoryProvider));
 });

@@ -1,7 +1,8 @@
 // lib/presentation/providers/admin/clientes_admin_provider.dart
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../data/remote/api/cliente_remote_datasource.dart';
-import '../domain/model/cliente.dart';
+import 'package:flutter_inventario_app/domain/repository/cliente_repository.dart';
+import 'package:flutter_inventario_app/data/repository/cliente_repository_impl.dart';
+import 'package:flutter_inventario_app/domain/model/cliente.dart';
 
 class ClientesAdminState {
   final List<Cliente> clientes;
@@ -47,7 +48,7 @@ class ClienteFormSuccess extends ClienteFormState { final String message; const 
 class ClienteFormError extends ClienteFormState { final String message; const ClienteFormError(this.message); }
 
 class ClientesAdminNotifier extends StateNotifier<ClientesAdminState> {
-  final ClienteRemoteDatasource _datasource;
+  final ClienteRepository _datasource;
 
   ClientesAdminNotifier(this._datasource) : super(const ClientesAdminState()) {
     load();
@@ -95,5 +96,5 @@ class ClientesAdminNotifier extends StateNotifier<ClientesAdminState> {
 }
 
 final clientesAdminProvider = StateNotifierProvider<ClientesAdminNotifier, ClientesAdminState>((ref) {
-  return ClientesAdminNotifier(ref.watch(clienteDatasourceProvider));
+  return ClientesAdminNotifier(ref.watch(clienteRepositoryProvider));
 });

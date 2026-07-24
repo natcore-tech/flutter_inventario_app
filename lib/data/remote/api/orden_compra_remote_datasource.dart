@@ -1,5 +1,7 @@
+import 'package:flutter_inventario_app/data/remote/api/dio_client.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:dio/dio.dart';
-import '../../../domain/model/orden_compra.dart';
+import 'package:flutter_inventario_app/domain/model/orden_compra.dart';
 import '../../../core/error/api_exception.dart';
 
 class OrdenCompraRemoteDataSource {
@@ -61,3 +63,10 @@ class OrdenCompraRemoteDataSource {
     }
   }
 }
+
+
+
+
+final ordenCompraDatasourceProvider = Provider<OrdenCompraRemoteDataSource>((ref) {
+  return OrdenCompraRemoteDataSource(ref.watch(dioProvider));
+});

@@ -1,135 +1,95 @@
-// lib/presentation/providers/catalog_provider.dart — versión M5 actualizada
+// lib/presentation/providers/catalog_provider.dart
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../data/remote/api/category_remote_datasource.dart';
-import '../../data/remote/api/product_remote_datasource.dart';
-import '../../domain/model/category.dart';
-import '../../domain/model/product.dart';
+import 'package:flutter_inventario_app/domain/repository/categoria_repository.dart';
+import 'package:flutter_inventario_app/data/repository/categoria_repository_impl.dart';
+import 'package:flutter_inventario_app/domain/repository/producto_repository.dart';
+import 'package:flutter_inventario_app/data/repository/producto_repository_impl.dart';
+import 'package:flutter_inventario_app/domain/model/categoria.dart';
+import 'package:flutter_inventario_app/domain/model/producto.dart';
+import '../../data/remote/api/dio_client.dart';
 
-// ── Estado del catálogo ──────────────────────────────────────
 class CatalogState {
-  final List<Product> products;
-  final List<Category> categories;
+  final List<Producto> products;
+  final List<Categoria> categories;
   final bool isLoading;
-  final bool isLoadingMore;
   final String? error;
-  final int total;
-  final bool hasMore;
-  final int page;
   final String? search;
   final int? categoryId;
-  final double? minPrice;
-  final double? maxPrice;
-  final String? ordering;
 
   const CatalogState({
     this.products = const [],
     this.categories = const [],
     this.isLoading = false,
-    this.isLoadingMore = false,
     this.error,
-    this.total = 0,
-    this.hasMore = false,
-    this.page = 1,
     this.search,
     this.categoryId,
-    this.minPrice,
-    this.maxPrice,
-    this.ordering,
   });
 
-  get selectedCategory => null;
-
   CatalogState copyWith({
-    List<Product>? products,
-    List<Category>? categories,
+    List<Producto>? products,
+    List<Categoria>? categories,
     bool? isLoading,
-    bool? isLoadingMore,
     String? error,
-    int? total,
-    bool? hasMore,
-    int? page,
     String? search,
     int? categoryId,
-    double? minPrice,
-    double? maxPrice,
-    String? ordering,
   }) => CatalogState(
     products: products ?? this.products,
     categories: categories ?? this.categories,
     isLoading: isLoading ?? this.isLoading,
-    isLoadingMore: isLoadingMore ?? this.isLoadingMore,
     error: error,
-    total: total ?? this.total,
-    hasMore: hasMore ?? this.hasMore,
-    page: page ?? this.page,
-    search: search,
-    categoryId: categoryId,
-    minPrice: minPrice,
-    maxPrice: maxPrice,
-    ordering: ordering,
+    search: search ?? this.search,
+    categoryId: categoryId ?? this.categoryId,
   );
 }
 
 class CatalogNotifier extends StateNotifier<CatalogState> {
-  final ProductRemoteDatasource _productDs;
-  final CategoryRemoteDatasource _categoryDs;
+  final ProductoRepository _productDs;
+  final CategoriaRepository _categoryDs;
 
-  CatalogNotifier(this._productDs, this._categoryDs)
-      : super(const CatalogState()) {
+  CatalogNotifier(this._productDs, this._categoryDs) : super(const CatalogState()) {
     loadCategories();
     load();
   }
 
   Future<void> loadCategories() async {
     try {
-      final cats = await _categoryDs.getCategories();
+      final cats = await _categoryDs.getCategorias();
       state = state.copyWith(categories: cats);
     } catch (e) {
-      // No fallar si no cargan categorías
+      // Ignore category load error for now
     }
   }
 
-  Future<void> load({bool reset = true}) async {
-    final s = state;
-    final page = reset ? 1 : s.page;
-
-    if (reset) {
-      state = s.copyWith(isLoading: true, error: null, page: 1);
-    } else {
-      if (s.isLoadingMore || !s.hasMore) return;
-      state = s.copyWith(isLoadingMore: true);
-    }
-
+  Future<void> load() async {
+    state = state.copyWith(isLoading: true, error: null);
     try {
-      final result = await _productDs.getProducts(
-        page: page,
-        search: s.search,
-        category: s.categoryId,
-        priceMin: s.minPrice,
-        priceMax: s.maxPrice,
-        ordering: s.ordering,
-      );
+      final prods = await _productDs.getProductos();
+      // Apply filters locally since our DataSource doesn't support query parameters yet
+      final filtered = prods.where((p) {
+        bool matches = true;
+        if (state.categoryId != null && p.categoriaId != state.categoryId) {
+          matches = false;
+        }
+        if (state.search != null && state.search!.isNotEmpty) {
+          if (!p.nombre.toLowerCase().contains(state.search!.toLowerCase())) {
+            matches = false;
+          }
+        }
+        return matches;
+      }).toList();
+
       state = state.copyWith(
-        products: reset ? result.results : [...state.products, ...result.results],
-        total: result.count,
-        hasMore: result.next != null,
+        products: filtered,
         isLoading: false,
-        isLoadingMore: false,
-        page: page + 1,
-        error: null,
       );
     } catch (e) {
-      state = state.copyWith(
-        isLoading: false,
-        isLoadingMore: false,
-        error: e.toString().replaceAll('Exception: ', ''),
-      );
+      state = state.copyWith(isLoading: false, error: e.toString());
     }
   }
 
-  void setSearch(String? value) {
-    state = state.copyWith(search: value?.isEmpty == true ? null : value);
+  void search(String query) {
+    state = state.copyWith(search: query);
     load();
   }
 
@@ -138,40 +98,23 @@ class CatalogNotifier extends StateNotifier<CatalogState> {
     load();
   }
 
-  void setPriceRange(double? min, double? max) {
-    state = state.copyWith(minPrice: min, maxPrice: max);
-    load();
-  }
-
-  void setOrdering(String? value) {
-    state = state.copyWith(ordering: value);
-    load();
-  }
-
   void clearFilters() {
     state = state.copyWith(
       search: null,
       categoryId: null,
-      minPrice: null,
-      maxPrice: null,
-      ordering: null,
     );
     load();
   }
-
-  void loadMore() => load(reset: false);
-  Future<void> refresh() => load();
 }
 
 final catalogProvider = StateNotifierProvider<CatalogNotifier, CatalogState>((ref) {
   return CatalogNotifier(
-    ref.watch(productDatasourceProvider),
-    ref.watch(categoryDatasourceProvider),
+    ref.watch(productoRepositoryProvider),
+    ref.watch(categoriaRepositoryProvider),
   );
 });
 
-// Expose categories as an AsyncValue so UI code can use `when(...)` patterns.
-final categoriesProvider = Provider<AsyncValue<List<Category>>>((ref) {
+final categoriesProvider = Provider<AsyncValue<List<Categoria>>>((ref) {
   final state = ref.watch(catalogProvider);
   return AsyncValue.data(state.categories);
 });

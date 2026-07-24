@@ -1,14 +1,18 @@
+import 'package:flutter_inventario_app/domain/model/proveedor.dart';
 // lib/presentation/providers/admin/cotizacion_admin_provider.dart
-import 'package:flutter_inventario_app/presentation/domain/model/cotizacion.dart';
-import 'package:flutter_inventario_app/presentation/domain/model/proveedor_lite.dart';
+import 'package:flutter_inventario_app/domain/model/cotizacion.dart';
+import 'package:flutter_inventario_app/domain/model/proveedor_lite.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../data/remote/api/cotizacion_remote_datasource.dart';
-import '../../../data/remote/api/proveedor_lite_remote_datasource.dart';
+import 'package:flutter_inventario_app/domain/repository/cotizacion_repository.dart';
+import 'package:flutter_inventario_app/data/repository/cotizacion_repository_impl.dart';
+import 'package:flutter_inventario_app/domain/repository/proveedor_lite_repository.dart';
+import 'package:flutter_inventario_app/data/repository/proveedor_lite_repository_impl.dart';
+import 'package:flutter_inventario_app/data/repository/proveedor_repository_impl.dart';
 export 'producto_search_provider.dart' show productosSearchProvider;
 
-// ── Datos de apoyo para el selector de proveedor ────────────────
-final proveedoresListProvider = FutureProvider<List<ProveedorLite>>((ref) {
-  return ref.watch(proveedorLiteDatasourceProvider).getProveedores();
+// â”€â”€ Datos de apoyo para el selector de proveedor â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+final proveedoresListProvider = FutureProvider<List<Proveedor>>((ref) {
+  return ref.watch(proveedorRepositoryProvider).getProveedores();
 });
 
 class CotizacionAdminState {
@@ -59,7 +63,7 @@ class CotizacionFormError extends CotizacionFormState {
 }
 
 class CotizacionAdminNotifier extends StateNotifier<CotizacionAdminState> {
-  final CotizacionRemoteDatasource _datasource;
+  final CotizacionRepository _datasource;
 
   CotizacionAdminNotifier(this._datasource) : super(const CotizacionAdminState()) {
     load();
@@ -98,7 +102,7 @@ class CotizacionAdminNotifier extends StateNotifier<CotizacionAdminState> {
       );
       state = state.copyWith(
         cotizaciones: [creada, ...state.cotizaciones],
-        formState: const CotizacionFormSuccess('Cotización creada correctamente'),
+        formState: const CotizacionFormSuccess('CotizaciÃ³n creada correctamente'),
       );
     } catch (e) {
       state = state.copyWith(
@@ -123,5 +127,5 @@ class CotizacionAdminNotifier extends StateNotifier<CotizacionAdminState> {
 
 final cotizacionAdminProvider =
     StateNotifierProvider<CotizacionAdminNotifier, CotizacionAdminState>((ref) {
-  return CotizacionAdminNotifier(ref.watch(cotizacionDatasourceProvider));
+  return CotizacionAdminNotifier(ref.watch(cotizacionRepositoryProvider));
 });

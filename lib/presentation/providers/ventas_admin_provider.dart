@@ -1,14 +1,15 @@
 // lib/presentation/providers/admin/ventas_admin_provider.dart
-import 'package:flutter_inventario_app/presentation/domain/model/venta.dart';
+import 'package:flutter_inventario_app/domain/model/venta.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../data/remote/api/venta_remote_datasource.dart';
+import 'package:flutter_inventario_app/domain/repository/venta_repository.dart';
+import 'package:flutter_inventario_app/data/repository/venta_repository_impl.dart';
 
 class VentasAdminState {
   final List<Venta> ventas;
   final bool         isLoading;
   final String?      error;
   final String       search;
-  final int?         anulandoId; // id de la venta que se está anulando (para spinner puntual)
+  final int?         anulandoId; // id de la venta que se estÃ¡ anulando (para spinner puntual)
 
   const VentasAdminState({
     this.ventas = const [],
@@ -41,7 +42,7 @@ class VentasAdminState {
 }
 
 class VentasAdminNotifier extends StateNotifier<VentasAdminState> {
-  final VentaRemoteDatasource _datasource;
+  final VentaRepository _datasource;
 
   VentasAdminNotifier(this._datasource) : super(const VentasAdminState()) {
     load();
@@ -81,5 +82,5 @@ class VentasAdminNotifier extends StateNotifier<VentasAdminState> {
 
 final ventasAdminProvider =
     StateNotifierProvider<VentasAdminNotifier, VentasAdminState>((ref) {
-  return VentasAdminNotifier(ref.watch(ventaDatasourceProvider));
+  return VentasAdminNotifier(ref.watch(ventaRepositoryProvider));
 });

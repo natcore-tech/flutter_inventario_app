@@ -4,7 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/error/api_exception.dart';
 import 'dio_client.dart';
-import '../../../domain/model/user.dart';
+import 'package:flutter_inventario_app/domain/model/user.dart';
 
 class PaginatedUsers {
   final int        count;
@@ -124,6 +124,9 @@ Future<Map<String, dynamic>> sendNotification({
 }
 }
 
+
+
 final userDatasourceProvider = Provider<UserRemoteDatasource>((ref) {
   return UserRemoteDatasourceImpl(ref.watch(dioProvider));
 });
+

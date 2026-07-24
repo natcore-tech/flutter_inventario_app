@@ -1,8 +1,9 @@
 // lib/presentation/providers/proveedores_provider.dart
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../domain/model/proveedor.dart';
-import '../../data/remote/api/proveedor_remote_datasource.dart';
+import 'package:flutter_inventario_app/domain/model/proveedor.dart';
+import 'package:flutter_inventario_app/domain/repository/proveedor_repository.dart';
+import 'package:flutter_inventario_app/data/repository/proveedor_repository_impl.dart';
 import '../../data/remote/api/dio_client.dart';
 import '../../core/error/api_exception.dart';
 
@@ -32,7 +33,7 @@ class ProveedoresState {
 }
 
 class ProveedoresNotifier extends StateNotifier<ProveedoresState> {
-  final ProveedorRemoteDataSource _datasource;
+  final ProveedorRepository _datasource;
 
   ProveedoresNotifier(this._datasource) : super(const ProveedoresState());
 
@@ -107,10 +108,8 @@ class ProveedoresNotifier extends StateNotifier<ProveedoresState> {
 }
 
 
-final proveedorDatasourceProvider = Provider<ProveedorRemoteDataSource>((ref) {
-  return ProveedorRemoteDataSource(ref.watch(dioProvider));
-});
+
 
 final proveedoresProvider = StateNotifierProvider<ProveedoresNotifier, ProveedoresState>((ref) {
-  return ProveedoresNotifier(ref.watch(proveedorDatasourceProvider));
+  return ProveedoresNotifier(ref.watch(proveedorRepositoryProvider));
 });

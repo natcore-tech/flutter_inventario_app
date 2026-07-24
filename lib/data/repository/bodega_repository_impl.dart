@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../domain/model/bodega.dart';
-import '../../domain/model/stock_bodega.dart';
+import 'package:flutter_inventario_app/domain/model/bodega.dart';
+import 'package:flutter_inventario_app/domain/model/stock_bodega.dart';
 import '../../domain/repository/bodega_repository.dart';
 import '../remote/api/bodega_remote_datasource.dart';
 
@@ -16,5 +16,7 @@ class BodegaRepositoryImpl implements BodegaRepository {
 }
 
 final bodegaRepositoryProvider = Provider<BodegaRepository>((ref) {
-  return BodegaRepositoryImpl(ref.watch(bodegaRemoteDataSourceProvider));
+  final datasource = ref.watch(bodegaDatasourceProvider);
+  return BodegaRepositoryImpl(datasource);
 });
+

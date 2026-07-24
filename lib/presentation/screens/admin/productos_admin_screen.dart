@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../theme/app_colors.dart';
 import '../../providers/producto_provider.dart';
 import '../../widgets/producto_form.dart';
+import '../../widgets/producto_image.dart';
 
 class ProductosAdminScreen extends ConsumerStatefulWidget {
   const ProductosAdminScreen({super.key});
@@ -135,6 +136,13 @@ class _ProductosAdminScreenState extends ConsumerState<ProductosAdminScreen> {
                       padding: const EdgeInsets.all(12),
                       child: Row(
                         children: [
+                          ProductoImageWidget(
+                            imageUrl: p.imageUrl,
+                            width: 60,
+                            height: 60,
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          const SizedBox(width: 12),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
