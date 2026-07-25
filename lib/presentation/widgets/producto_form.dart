@@ -6,6 +6,8 @@ import '../../theme/app_colors.dart';
 import '../../domain/model/producto.dart';
 import '../providers/producto_provider.dart';
 import '../providers/categoria_provider.dart';
+import 'dart:io';
+import 'package:image_picker/image_picker.dart';
 
 Future<void> showProductoForm(BuildContext context, WidgetRef ref, {Producto? productoAEditar}) {
   // Asegurarnos de que las categorías estén cargadas para el Dropdown
@@ -44,6 +46,7 @@ class _ProductoFormSheetState extends ConsumerState<ProductoFormSheet> {
   bool _esActivo = true;
   bool _isSaving = false;
   String? _localError;
+  File? _selectedImage;
 
   @override
   void initState() {
@@ -65,6 +68,18 @@ class _ProductoFormSheetState extends ConsumerState<ProductoFormSheet> {
     _precioCtrl.dispose();
     _stockCtrl.dispose();
     super.dispose();
+  }
+
+  Future<void> _pickImage() async {
+    try {
+      final picker = ImagePicker();
+      final pickedFile = await picker.pickImage(source: ImageSource.gallery);
+      if (pickedFile != null) {
+        setState(() => _selectedImage = File(pickedFile.path));
+      }
+    } catch (e) {
+      setState(() => _localError = 'Error al seleccionar imagen: $e');
+    }
   }
 
   Future<void> _submit() async {
@@ -89,7 +104,7 @@ class _ProductoFormSheetState extends ConsumerState<ProductoFormSheet> {
       categoriaId: _categoriaSeleccionadaId!,
     );
 
-    final success = await ref.read(productosProvider.notifier).guardarProducto(producto);
+    final success = await ref.read(productosProvider.notifier).guardarProducto(producto, imageFile: _selectedImage);
 
     if (success && mounted) {
       Navigator.pop(context);
@@ -137,6 +152,36 @@ class _ProductoFormSheetState extends ConsumerState<ProductoFormSheet> {
                     ),
                     const SizedBox(height: 14),
                   ],
+
+                  // Sección de Imagen
+                  Center(
+                    child: GestureDetector(
+                      onTap: _pickImage,
+                      child: Container(
+                        width: 120,
+                        height: 120,
+                        decoration: BoxDecoration(
+                          color: AppColors.surface2,
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(color: AppColors.border),
+                        ),
+                        clipBehavior: Clip.antiAlias,
+                        child: _selectedImage != null
+                            ? Image.file(_selectedImage!, fit: BoxFit.cover)
+                            : widget.productoAEditar?.imageUrl != null
+                                ? Image.network(widget.productoAEditar!.imageUrl!, fit: BoxFit.cover)
+                                : const Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Icon(Icons.add_a_photo, color: AppColors.accent, size: 32),
+                                      SizedBox(height: 8),
+                                      Text('Foto', style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
+                                    ],
+                                  ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 24),
 
                   TextFormField(
                     controller: _nombreCtrl,

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_inventario_app/domain/model/producto.dart';
 import '../../../core/error/api_exception.dart';
+import 'dart:io';
 
 class ProductoRemoteDataSource {
   final Dio _dio;
@@ -28,11 +29,17 @@ class ProductoRemoteDataSource {
     }
   }
 
-  Future<Producto> createProducto(Producto producto) async {
+  Future<Producto> createProducto(Producto producto, {File? imageFile}) async {
     try {
+      final data = producto.toJson();
+      if (imageFile != null) {
+        data['image'] = await MultipartFile.fromFile(imageFile.path, filename: imageFile.path.split('/').last);
+      }
+      final formData = FormData.fromMap(data);
+
       final response = await _dio.post(
         '/productos/',
-        data: producto.toJson(),
+        data: formData,
       );
       return Producto.fromJson(response.data);
     } on DioException catch (e) {
@@ -40,11 +47,17 @@ class ProductoRemoteDataSource {
     }
   }
 
-  Future<Producto> updateProducto(Producto producto) async {
+  Future<Producto> updateProducto(Producto producto, {File? imageFile}) async {
     try {
+      final data = producto.toJson();
+      if (imageFile != null) {
+        data['image'] = await MultipartFile.fromFile(imageFile.path, filename: imageFile.path.split('/').last);
+      }
+      final formData = FormData.fromMap(data);
+
       final response = await _dio.put(
         '/productos/${producto.id}/',
-        data: producto.toJson(),
+        data: formData,
       );
       return Producto.fromJson(response.data);
     } on DioException catch (e) {

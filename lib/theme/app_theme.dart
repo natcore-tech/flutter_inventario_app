@@ -1,5 +1,6 @@
 // lib/theme/app_theme.dart
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'app_colors.dart';
 
 class AppTheme {
@@ -19,8 +20,14 @@ class AppTheme {
     bottomNavigationBarTheme: _bottomNavTheme,
     navigationDrawerTheme: _drawerTheme,
     snackBarTheme: _snackBarTheme,
-    textTheme: _textTheme,
-    fontFamily: 'Roboto',
+    textTheme: GoogleFonts.poppinsTextTheme(ThemeData.dark().textTheme).copyWith(
+      headlineLarge: GoogleFonts.poppins(color: AppColors.textPrimary, fontWeight: FontWeight.w800),
+      headlineMedium: GoogleFonts.poppins(color: AppColors.textPrimary, fontWeight: FontWeight.w700),
+      titleLarge: GoogleFonts.poppins(color: AppColors.textPrimary, fontWeight: FontWeight.bold),
+      titleMedium: GoogleFonts.poppins(color: AppColors.textPrimary, fontWeight: FontWeight.w600),
+      bodyLarge: GoogleFonts.poppins(color: AppColors.textPrimary),
+      bodyMedium: GoogleFonts.poppins(color: AppColors.textSecondary),
+    ),
   );
 
   static const ColorScheme _colorScheme = ColorScheme.dark(
@@ -35,29 +42,28 @@ class AppTheme {
   );
 
   static const AppBarTheme _appBarTheme = AppBarTheme(
-    backgroundColor: AppColors.surface,
+    backgroundColor: AppColors.background, // Que se funda con el fondo
     foregroundColor: AppColors.textPrimary,
     elevation: 0,
     scrolledUnderElevation: 0,
     centerTitle: false,
-    titleTextStyle: TextStyle(color: AppColors.textPrimary, fontSize: 18, fontWeight: FontWeight.bold),
   );
 
   static const CardThemeData _cardTheme = CardThemeData(
     color: AppColors.surface,
     elevation: 0,
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(16))),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(20)), side: BorderSide(color: AppColors.border, width: 1)),
     margin: EdgeInsets.zero,
   );
 
   static const InputDecorationTheme _inputDecorationTheme = InputDecorationTheme(
     filled: true,
     fillColor: AppColors.surface2,
-    border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(12)), borderSide: BorderSide(color: AppColors.border)),
-    enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(12)), borderSide: BorderSide(color: AppColors.border)),
-    focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(12)), borderSide: BorderSide(color: AppColors.accent, width: 2)),
-    errorBorder: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(12)), borderSide: BorderSide(color: AppColors.error)),
-    focusedErrorBorder: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(12)), borderSide: BorderSide(color: AppColors.error, width: 2)),
+    border: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(16)), borderSide: BorderSide(color: AppColors.border)),
+    enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(16)), borderSide: BorderSide(color: AppColors.border)),
+    focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(16)), borderSide: BorderSide(color: AppColors.accent, width: 2)),
+    errorBorder: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(16)), borderSide: BorderSide(color: AppColors.error)),
+    focusedErrorBorder: OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(16)), borderSide: BorderSide(color: AppColors.error, width: 2)),
     labelStyle: TextStyle(color: AppColors.textSecondary),
     hintStyle: TextStyle(color: AppColors.textFaint),
   );
@@ -66,18 +72,20 @@ class AppTheme {
     style: ElevatedButton.styleFrom(
       backgroundColor: AppColors.accent,
       foregroundColor: AppColors.textPrimary,
-      minimumSize: const Size(double.infinity, 52),
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(12))),
+      minimumSize: const Size(double.infinity, 54),
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(24))),
       elevation: 0,
+      textStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
     ),
   );
 
   static final OutlinedButtonThemeData _outlinedButtonTheme = OutlinedButtonThemeData(
     style: OutlinedButton.styleFrom(
       foregroundColor: AppColors.textPrimary,
-      minimumSize: const Size(double.infinity, 52),
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(12))),
-      side: const BorderSide(color: AppColors.border),
+      minimumSize: const Size(double.infinity, 54),
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(24))),
+      side: const BorderSide(color: AppColors.borderLight, width: 1.5),
+      textStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
     ),
   );
 
@@ -89,15 +97,16 @@ class AppTheme {
     backgroundColor: AppColors.surface2,
     selectedColor: AppColors.accent,
     side: BorderSide(color: AppColors.border),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(12))),
   );
 
-  static const DividerThemeData _dividerTheme = DividerThemeData(color: AppColors.border, thickness: 0.5);
+  static const DividerThemeData _dividerTheme = DividerThemeData(color: AppColors.border, thickness: 1);
 
   static const BottomNavigationBarThemeData _bottomNavTheme = BottomNavigationBarThemeData(
     backgroundColor: AppColors.surface,
     selectedItemColor: AppColors.accent,
-    unselectedItemColor: AppColors.textSecondary,
-    elevation: 0,
+    unselectedItemColor: AppColors.textFaint,
+    elevation: 8,
   );
 
   static const NavigationDrawerThemeData _drawerTheme = NavigationDrawerThemeData(
@@ -107,11 +116,7 @@ class AppTheme {
   static const SnackBarThemeData _snackBarTheme = SnackBarThemeData(
     backgroundColor: AppColors.surface2,
     behavior: SnackBarBehavior.floating,
-  );
-
-  static const TextTheme _textTheme = TextTheme(
-    bodyLarge: TextStyle(color: AppColors.textPrimary),
-    bodyMedium: TextStyle(color: AppColors.textSecondary),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(12))),
   );
 
   AppTheme._();

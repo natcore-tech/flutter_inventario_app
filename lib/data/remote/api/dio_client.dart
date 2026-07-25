@@ -6,12 +6,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_inventario_app/data/local/secure_storage.dart';
 import '../../../core/config/app_config.dart';
 
+import 'package:flutter_inventario_app/presentation/providers/auth_provider.dart';
+
 // ── Interceptor de autenticación ──────────────────────────────
 class _AuthInterceptor extends Interceptor {
   final SecureStorage _storage;
   final Dio           _dio;
+  final Ref           _ref;
 
-  _AuthInterceptor(this._storage, this._dio);
+  _AuthInterceptor(this._storage, this._dio, this._ref);
 
   @override
   void onRequest(
@@ -36,12 +39,14 @@ class _AuthInterceptor extends Interceptor {
     }
     if (err.requestOptions.path.contains('/auth/token/refresh/')) {
       await _storage.clearSession();
+      _ref.read(authProvider.notifier).logout();
       handler.next(err);
       return;
     }
     // Evitar bucle infinito
     if (err.requestOptions.extra['_retry'] == true) {
       await _storage.clearSession();
+      _ref.read(authProvider.notifier).logout();
       handler.next(err);
       return;
     }
@@ -50,6 +55,7 @@ class _AuthInterceptor extends Interceptor {
     final refresh = await _storage.getRefresh();
     if (refresh == null || refresh.isEmpty) {
       await _storage.clearSession();
+      _ref.read(authProvider.notifier).logout();
       handler.next(err);
       return;
     }
@@ -79,13 +85,14 @@ class _AuthInterceptor extends Interceptor {
 
     } on DioException {
       await _storage.clearSession();
+      _ref.read(authProvider.notifier).logout();
       handler.next(err);
     }
   }
 }
 
 // ── Fábrica del cliente Dio ────────────────────────────────────
-Dio createDioClient(SecureStorage storage) {
+Dio createDioClient(SecureStorage storage, Ref ref) {
   final dio = Dio(
     BaseOptions(
       baseUrl:        '${AppConfig.baseUrl}/',
@@ -96,7 +103,7 @@ Dio createDioClient(SecureStorage storage) {
   );
 
   dio.interceptors.addAll([
-    _AuthInterceptor(storage, dio),
+    _AuthInterceptor(storage, dio, ref),
     LogInterceptor(
       requestBody:  true,
       responseBody: true,
@@ -110,5 +117,5 @@ Dio createDioClient(SecureStorage storage) {
 // ── Provider global de Dio ────────────────────────────────────
 final dioProvider = Provider<Dio>((ref) {
   final storage = ref.watch(secureStorageProvider);
-  return createDioClient(storage);
+  return createDioClient(storage, ref);
 });

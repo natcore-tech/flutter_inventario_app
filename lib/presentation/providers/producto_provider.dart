@@ -6,6 +6,7 @@ import 'package:flutter_inventario_app/domain/repository/producto_repository.dar
 import 'package:flutter_inventario_app/data/repository/producto_repository_impl.dart';
 import '../../data/remote/api/dio_client.dart';
 import '../../core/error/api_exception.dart';
+import 'dart:io';
 
 class ProductosState {
   final List<Producto> productos;
@@ -49,17 +50,17 @@ class ProductosNotifier extends StateNotifier<ProductosState> {
     }
   }
 
-  Future<bool> guardarProducto(Producto producto) async {
+  Future<bool> guardarProducto(Producto producto, {File? imageFile}) async {
     state = state.copyWith(isLoading: true, clearError: true);
     try {
       if (producto.id == null) {
-        final nuevo = await _datasource.createProducto(producto);
+        final nuevo = await _datasource.createProducto(producto, imageFile: imageFile);
         state = state.copyWith(
           isLoading: false,
           productos: [...state.productos, nuevo]..sort((a, b) => a.nombre.compareTo(b.nombre)),
         );
       } else {
-        final actualizado = await _datasource.updateProducto(producto);
+        final actualizado = await _datasource.updateProducto(producto, imageFile: imageFile);
         final lista = state.productos.map((p) => p.id == producto.id ? actualizado : p).toList()
           ..sort((a, b) => a.nombre.compareTo(b.nombre));
         state = state.copyWith(isLoading: false, productos: lista);

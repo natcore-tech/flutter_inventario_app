@@ -6,15 +6,27 @@ import 'package:go_router/go_router.dart';
 import '../../../theme/app_colors.dart';
 import '../../../core/utils/formatters.dart';
 import 'package:flutter_inventario_app/domain/model/pedido.dart';
-import '../../providers/pedidos_provider.dart';
+import 'package:flutter_inventario_app/domain/model/ecommerce_order.dart';
+import '../../providers/ecommerce_pedidos_provider.dart';
 import '../../widgets/status_badge.dart';
 
 const _progressSteps = [
-  PedidoStatus.pending,
-  PedidoStatus.confirmed,
-  PedidoStatus.shipped,
-  PedidoStatus.delivered,
+  'PEN',
+  'PAG',
+  'ENV',
+  'ENT',
 ];
+
+PedidoStatus _mapStatus(String estado) {
+  switch (estado) {
+    case 'PEN': return PedidoStatus.pending;
+    case 'PAG': return PedidoStatus.confirmed;
+    case 'ENV': return PedidoStatus.shipped;
+    case 'ENT': return PedidoStatus.delivered;
+    case 'CAN': return PedidoStatus.cancelled;
+    default:    return PedidoStatus.pending;
+  }
+}
 
 class PedidoDetailScreen extends ConsumerWidget {
   final int pedidoId;
@@ -22,7 +34,7 @@ class PedidoDetailScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final orderAsync = ref.watch(pedidoDetailProvider(pedidoId));
+    final orderAsync = ref.watch(ecommercePedidoDetailProvider(pedidoId));
 
     return Scaffold(
       appBar: AppBar(
@@ -52,12 +64,12 @@ class PedidoDetailScreen extends ConsumerWidget {
           ),
         ),
         data: (pedido) {
-          final isCancelled  = pedido.status == PedidoStatus.cancelled;
-          final currentStep  = _progressSteps.indexOf(pedido.status);
+          final isCancelled  = pedido.estado == 'CAN';
+          final currentStep  = _progressSteps.indexOf(pedido.estado);
           final taxAmount    = pedido.total - pedido.total / 1.15;
           final subtotal     = pedido.total - taxAmount;
-          final dateStr      = formatDateTime(pedido.createdAt);
-          final updatedStr   = formatDateTime(pedido.updatedAt);
+          final dateStr      = formatDateTime(pedido.fechaCreacion);
+          final updatedStr   = formatDateTime(pedido.fechaCreacion);
 
           return SingleChildScrollView(
             padding: const EdgeInsets.all(16),
@@ -76,11 +88,11 @@ class PedidoDetailScreen extends ConsumerWidget {
                         Text(dateStr,
                             style: const TextStyle(color: AppColors.textSecondary, fontSize: 13)),
                         const SizedBox(height: 4),
-                        Text('Cliente: ${pedido.username}',
-                            style: const TextStyle(color: AppColors.textSecondary, fontSize: 13)),
+                        const Text('Cliente: Mi Perfil',
+                            style: TextStyle(color: AppColors.textSecondary, fontSize: 13)),
                       ],
                     ),
-                    StatusBadge(status: pedido.status),
+                    StatusBadge(status: _mapStatus(pedido.estado)),
                   ],
                 ),
                 const SizedBox(height: 20),
@@ -114,9 +126,9 @@ class PedidoDetailScreen extends ConsumerWidget {
 
                 // Ã¢â€â‚¬Ã¢â€â‚¬ Productos Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
                 _SectionCard(
-                  title: 'Productos (${pedido.numItems})',
+                  title: 'Productos (${pedido.detalles.length})',
                   child: Column(
-                    children: pedido.items.map((item) => Padding(
+                    children: pedido.detalles.map((item) => Padding(
                       padding: const EdgeInsets.symmetric(vertical: 8),
                       child: Row(
                         children: [
@@ -126,19 +138,19 @@ class PedidoDetailScreen extends ConsumerWidget {
                               color:        AppColors.surface2,
                               borderRadius: BorderRadius.circular(8),
                             ),
-                            child: const Center(child: Text('Ã°Å¸â€œÂ¦', style: TextStyle(fontSize: 20))),
+                            child: const Center(child: Text('📦', style: TextStyle(fontSize: 20))),
                           ),
                           const SizedBox(width: 12),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(item.productoNombre,
+                                Text(item.producto.nombre,
                                     style: const TextStyle(
                                       color: AppColors.textPrimary, fontWeight: FontWeight.w600,
                                     )),
                                 Text(
-                                  '${formatPrice(item.unitPrice)} Ãƒâ€” ${item.quantity} ud.',
+                                  '${formatPrice(item.precioUnitario)} × ${item.cantidad} ud.',
                                   style: const TextStyle(
                                     color: AppColors.textSecondary, fontSize: 12,
                                   ),
@@ -196,7 +208,7 @@ class PedidoDetailScreen extends ConsumerWidget {
 // Ã¢â€â‚¬Ã¢â€â‚¬ Barra de progreso Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
 
 class _OrderProgressBar extends StatelessWidget {
-  final List<PedidoStatus> steps;
+  final List<String> steps;
   final int               currentStep;
   const _OrderProgressBar({required this.steps, required this.currentStep});
 
@@ -257,7 +269,7 @@ class _OrderProgressBar extends StatelessWidget {
                   SizedBox(
                     width: 60,
                     child: Text(
-                      step.label,
+                      _mapStatus(step).label,
                       style: TextStyle(
                         color:      isDone ? AppColors.accent : AppColors.textFaint,
                         fontSize:   9,

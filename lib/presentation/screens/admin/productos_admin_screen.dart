@@ -168,27 +168,30 @@ class _ProductosAdminScreenState extends ConsumerState<ProductosAdminScreen> {
                               ],
                             ),
                           ),
-                          Column(
-                            children: [
-                              IconButton(
-                                icon: const Icon(Icons.add_shopping_cart, color: AppColors.success),
-                                onPressed: () => _mostrarDialogoReabastecer(context, p.id!, p.nombre),
-                                tooltip: 'Añadir Stock rápido',
+                          PopupMenuButton<String>(
+                            icon: const Icon(Icons.more_vert, color: AppColors.textSecondary),
+                            color: AppColors.surface2,
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                            onSelected: (value) {
+                              if (value == 'stock') _mostrarDialogoReabastecer(context, p.id!, p.nombre);
+                              if (value == 'edit') showProductoForm(context, ref, productoAEditar: p);
+                              if (value == 'delete') _confirmarEliminar(context, p.id!, p.nombre);
+                            },
+                            itemBuilder: (context) => [
+                              const PopupMenuItem(
+                                value: 'stock',
+                                child: Row(children: [Icon(Icons.add_shopping_cart, color: AppColors.success, size: 20), SizedBox(width: 12), Text('Reabastecer', style: TextStyle(color: AppColors.textPrimary))]),
                               ),
-                              Row(
-                                children: [
-                                  IconButton(
-                                    icon: const Icon(Icons.edit_outlined, color: Colors.blue, size: 20),
-                                    onPressed: () => showProductoForm(context, ref, productoAEditar: p),
-                                  ),
-                                  IconButton(
-                                    icon: const Icon(Icons.delete_outline, color: AppColors.error, size: 20),
-                                    onPressed: () => _confirmarEliminar(context, p.id!, p.nombre),
-                                  ),
-                                ],
-                              )
+                              const PopupMenuItem(
+                                value: 'edit',
+                                child: Row(children: [Icon(Icons.edit_outlined, color: Colors.blue, size: 20), SizedBox(width: 12), Text('Editar', style: TextStyle(color: AppColors.textPrimary))]),
+                              ),
+                              const PopupMenuItem(
+                                value: 'delete',
+                                child: Row(children: [Icon(Icons.delete_outline, color: AppColors.error, size: 20), SizedBox(width: 12), Text('Eliminar', style: TextStyle(color: AppColors.error))]),
+                              ),
                             ],
-                          )
+                          ),
                         ],
                       ),
                     ),

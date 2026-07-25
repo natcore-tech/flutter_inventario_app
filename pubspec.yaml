@@ -39,6 +39,7 @@ dependencies:
 
   image_picker: ^1.2.2          # Seleccionar imagen de galería / cámara
   http: ^1.6.0                  # MultipartRequest para subir archivos
+  google_fonts: ^8.2.0
 
 dev_dependencies:
   flutter_test:

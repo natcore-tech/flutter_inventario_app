@@ -27,7 +27,7 @@ class OrderRemoteDatasourceImpl implements OrderRemoteDatasource {
         if (page   != null) 'page':   page,
         if (status != null) 'status': status,
       };
-      final res = await _dio.get('/orders/', queryParameters: params);
+      final res = await _dio.get('/pedidos/', queryParameters: params);
       return PaginatedOrders.fromJson(res.data as Map<String, dynamic>);
     } on DioException catch (e) {
       if (e.response?.statusCode == 404) {
@@ -40,7 +40,7 @@ class OrderRemoteDatasourceImpl implements OrderRemoteDatasource {
   @override
   Future<Pedido> getOrder(int id) async {
     try {
-      final res = await _dio.get('/orders/$id/');
+      final res = await _dio.get('/pedidos/$id/');
       return Pedido.fromJson(res.data as Map<String, dynamic>);
     } on DioException catch (e) {
       throw ApiException.fromDioError(e);
@@ -50,7 +50,7 @@ class OrderRemoteDatasourceImpl implements OrderRemoteDatasource {
   @override
   Future<Pedido> createOrder() async {
     try {
-      final res = await _dio.post('/orders/', data: {});
+      final res = await _dio.post('/pedidos/', data: {});
       return Pedido.fromJson(res.data as Map<String, dynamic>);
     } on DioException catch (e) {
       throw ApiException.fromDioError(e);
@@ -61,7 +61,7 @@ class OrderRemoteDatasourceImpl implements OrderRemoteDatasource {
   Future<Pedido> addItem(int pedidoId, int productId, int quantity) async {
     try {
       final res = await _dio.post(
-        '/orders/$pedidoId/add-item/',
+        '/pedidos/$pedidoId/add-item/',
         data: {'product_id': productId, 'quantity': quantity},
       );
       return Pedido.fromJson(res.data as Map<String, dynamic>);
@@ -73,7 +73,7 @@ class OrderRemoteDatasourceImpl implements OrderRemoteDatasource {
   @override
   Future<Pedido> confirmOrder(int pedidoId) async {
     try {
-      final res = await _dio.post('/orders/$pedidoId/confirm/');
+      final res = await _dio.post('/pedidos/$pedidoId/confirm/');
       return Pedido.fromJson(res.data as Map<String, dynamic>);
     } on DioException catch (e) {
       throw ApiException.fromDioError(e);
@@ -84,7 +84,7 @@ class OrderRemoteDatasourceImpl implements OrderRemoteDatasource {
   Future<Pedido> updateStatus(int pedidoId, String status) async {
     try {
       final res = await _dio.post(
-        '/orders/$pedidoId/update-status/',
+        '/pedidos/$pedidoId/update-status/',
         data: {'status': status},
       );
       return Pedido.fromJson(res.data as Map<String, dynamic>);
@@ -96,7 +96,7 @@ class OrderRemoteDatasourceImpl implements OrderRemoteDatasource {
   @override
   Future<Map<String, dynamic>> getStats() async {
     try {
-      final res = await _dio.get('/orders/stats/');
+      final res = await _dio.get('/pedidos/stats/');
       return res.data as Map<String, dynamic>;
     } on DioException catch (e) {
       throw ApiException.fromDioError(e);

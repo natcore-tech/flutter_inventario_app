@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_inventario_app/data/remote/api/producto_remote_datasource.dart';
 import 'package:flutter_inventario_app/domain/repository/producto_repository.dart';
@@ -12,10 +13,10 @@ class ProductoRepositoryImpl implements ProductoRepository {
   Future<List<Producto>> getProductos() => _datasource.getProductos();
 
   @override
-  Future<Producto> createProducto(Producto producto) => _datasource.createProducto(producto);
+  Future<Producto> createProducto(Producto producto, {File? imageFile}) => _datasource.createProducto(producto, imageFile: imageFile);
 
   @override
-  Future<Producto> updateProducto(Producto producto) => _datasource.updateProducto(producto);
+  Future<Producto> updateProducto(Producto producto, {File? imageFile}) => _datasource.updateProducto(producto, imageFile: imageFile);
 
   @override
   Future<void> deleteProducto(int id) => _datasource.deleteProducto(id);

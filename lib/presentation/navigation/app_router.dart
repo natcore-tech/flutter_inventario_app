@@ -46,6 +46,8 @@ import '../screens/admin/ubicaciones_admin_screen.dart';
 import '../screens/admin/stock_bodegas_admin_screen.dart';
 import '../screens/admin/alertas_stock_admin_screen.dart';
 import 'public_shell.dart';
+import '../screens/ecommerce/checkout_screen.dart';
+import '../screens/ecommerce/payment_status_screen.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
@@ -81,7 +83,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ShellRoute(
         builder: (_, __, child) => PublicShell(child: child),
         routes: [
-          GoRoute(path: '/',       builder: (_, __) => const CatalogoScreen()),
+          GoRoute(path: '/',       builder: (_, __) => const HomeScreen()),
           GoRoute(
             path: '/catalog',
             builder: (_, __) => const CatalogoScreen(),
@@ -104,6 +106,18 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(path: '/profile', builder: (_, __) => const ProfileScreen()),
         ],
+      ),
+      
+      // ── Flujo de E-commerce y PayPhone (Fuera del BottomNavBar) ────────
+      GoRoute(
+        path: '/ecommerce/checkout',
+        builder: (_, __) => const CheckoutScreen(),
+      ),
+      GoRoute(
+        path: '/ecommerce/payment-status/:clientTxnId',
+        builder: (_, s) => PaymentStatusScreen(
+          clientTransactionId: s.pathParameters['clientTxnId']!,
+        ),
       ),
 
       // ── Admin ──────────────────────────────────────────────────
